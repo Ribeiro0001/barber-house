@@ -138,6 +138,10 @@ select {
   grid-column: 1 / -1;
 }
 
+.campo[hidden] {
+  display: none;
+}
+
 .campo label {
   font-size: 0.9rem;
   font-weight: 600;
@@ -704,6 +708,69 @@ input[type="date"] {
   #form-plano {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Código do plano */
+#form-codigo-plano {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #30343d;
+}
+
+#form-codigo-plano h3 {
+  margin: 0;
+}
+
+#form-codigo-plano > p:first-of-type {
+  margin: 0;
+  color: #b5bac3;
+}
+
+#form-codigo-plano input {
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+#gerar-codigo-plano {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.95rem 1rem;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  background: transparent;
+  color: #e4c15d;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#gerar-codigo-plano:disabled {
+  border-color: #30343d;
+  color: #b5bac3;
+  cursor: not-allowed;
+}
+
+#mensagem-codigo-plano {
+  color: #d8dbe2;
+  overflow-wrap: anywhere;
+}
+
+.codigo-plano-gerado {
+  display: block;
+  margin-top: 0.35rem;
+  color: #d4af37;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+}
+
+#aviso-identidade-plano {
+  padding: 0.75rem 1rem;
+  border: 1px solid #d4af37;
+  border-radius: 8px;
+  color: #e4c15d;
 }
 
 /* Organizacao do painel e disponibilidade */

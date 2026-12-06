@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="css/style.css?v=4" />
+    <link rel="stylesheet" href="css/style.css?v=5" />
 
     <script
       src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
@@ -12,8 +12,8 @@
     ></script>
 
     <script src="js/supabase.js?v=3" defer></script>
-    <script src="js/planos.js" defer></script>
-    <script src="js/agenda.js?v=5" defer></script>
+    <script src="js/planos.js?v=2" defer></script>
+    <script src="js/agenda.js?v=6" defer></script>
 
     <title>Agenda | Barber House</title>
   </head>
@@ -195,6 +195,31 @@
 
           <p id="mensagem-plano" aria-live="polite"></p>
         </form>
+
+        <form id="form-codigo-plano">
+          <h3>Código do plano</h3>
+          <p>
+            O cliente usa este código para agendar pelo plano. Gere um novo se
+            ele ainda não tiver ou se esquecer. O código anterior deixa de valer.
+          </p>
+
+          <div class="campo">
+            <label for="telefone-codigo-plano">WhatsApp do cliente</label>
+            <input
+              type="tel"
+              id="telefone-codigo-plano"
+              autocomplete="off"
+              inputmode="tel"
+              placeholder="(22) 99999-9999"
+              maxlength="22"
+              required
+            />
+          </div>
+
+          <button type="submit" id="gerar-codigo-plano">Gerar novo código</button>
+
+          <p id="mensagem-codigo-plano" aria-live="polite"></p>
+        </form>
       </section>
     </main>
     <dialog id="modal-conclusao" aria-labelledby="titulo-conclusao">
@@ -202,6 +227,11 @@
         <h2 id="titulo-conclusao">Concluir atendimento</h2>
 
         <p id="servico-base-conclusao"></p>
+
+        <p id="aviso-identidade-plano" hidden>
+          Atendimento pelo plano: confira se é o próprio cliente. Se não for,
+          feche esta janela e cancele o agendamento.
+        </p>
 
         <p>Os adicionais só geram pontos quando estão incluídos no plano do cliente.</p>
 

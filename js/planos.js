@@ -403,6 +403,19 @@ formularioPlano.addEventListener("submit", async function (evento) {
     formularioPlano.reset();
     resumoPlano.textContent = "";
     mensagemPlano.textContent = texto;
+
+    const codigo = await gerarCodigoAposPagamento(operacao.telefone);
+
+    if (typeof codigo === "string") {
+      mensagemPlano.textContent = texto + " " + codigo;
+    } else if (codigo && /^\d{6}$/.test(codigo.codigo)) {
+      mostrarCodigoPlano(
+        mensagemPlano,
+        texto + " Código do plano:",
+        codigo.codigo,
+        codigo.nome_cliente,
+      );
+    }
   } catch (erro) {
     console.error("Falha no registro do plano:", erro);
 
@@ -414,5 +427,110 @@ formularioPlano.addEventListener("submit", async function (evento) {
   } finally {
     salvandoPlano = false;
     atualizarBotaoPlano();
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Código do plano: o cliente precisa dele para agendar pelo plano.
+// O banco guarda só o hash; o código em texto aparece uma única vez aqui.
+// ---------------------------------------------------------------------------
+const formularioCodigoPlano = document.getElementById("form-codigo-plano");
+const campoTelefoneCodigo = document.getElementById("telefone-codigo-plano");
+const botaoGerarCodigo = document.getElementById("gerar-codigo-plano");
+const mensagemCodigoPlano = document.getElementById("mensagem-codigo-plano");
+
+// Mostra o código grande e fácil de ditar ou copiar para o cliente.
+function mostrarCodigoPlano(elemento, textoAntes, codigo, nomeCliente) {
+  elemento.textContent = textoAntes;
+
+  const destaque = document.createElement("strong");
+  destaque.classList.add("codigo-plano-gerado");
+  destaque.textContent = codigo;
+  elemento.appendChild(destaque);
+
+  const instrucao = document.createElement("span");
+  instrucao.textContent =
+    "Passe este código para " +
+    nomeCliente +
+    ". Ele não poderá ser consultado depois; se o cliente esquecer, gere outro.";
+  elemento.appendChild(instrucao);
+}
+
+// Depois de ativar ou renovar, gera o código só se o cliente ainda não tem um.
+// Devolve o resultado, null (cliente já tinha código) ou um texto de aviso.
+async function gerarCodigoAposPagamento(telefone) {
+  const aviso =
+    "O código do plano não foi gerado. Use 'Gerar novo código' abaixo.";
+
+  try {
+    const { data, error } = await clienteSupabase.rpc("gerar_codigo_plano", {
+      p_telefone: telefone,
+      p_somente_se_ausente: true,
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    return Array.isArray(data) && data.length === 1 ? data[0] : null;
+  } catch (erro) {
+    console.error("Erro ao gerar código do plano:", erro);
+    return aviso;
+  }
+}
+
+formularioCodigoPlano.addEventListener("submit", async function (evento) {
+  evento.preventDefault();
+
+  if (botaoGerarCodigo.disabled || !formularioCodigoPlano.reportValidity()) {
+    return;
+  }
+
+  const telefone = campoTelefoneCodigo.value.trim();
+
+  if (
+    !confirm(
+      "Gerar um novo código para " +
+        telefone +
+        "? O código anterior deixa de funcionar.",
+    )
+  ) {
+    return;
+  }
+
+  botaoGerarCodigo.disabled = true;
+  mensagemCodigoPlano.textContent = "Gerando código...";
+
+  try {
+    const { data, error } = await clienteSupabase.rpc("gerar_codigo_plano", {
+      p_telefone: telefone,
+      p_somente_se_ausente: false,
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    const resultado = Array.isArray(data) && data.length === 1 ? data[0] : null;
+
+    if (!resultado || !/^\d{6}$/.test(resultado.codigo)) {
+      throw new Error("Resposta do código incompleta.");
+    }
+
+    mostrarCodigoPlano(
+      mensagemCodigoPlano,
+      "Novo código gerado:",
+      resultado.codigo,
+      resultado.nome_cliente,
+    );
+    formularioCodigoPlano.reset();
+  } catch (erro) {
+    console.error("Erro ao gerar código do plano:", erro);
+    mensagemCodigoPlano.textContent =
+      erro.code === "P0001"
+        ? erro.message
+        : "Não foi possível gerar o código. Tente novamente.";
+  } finally {
+    botaoGerarCodigo.disabled = false;
   }
 });

@@ -159,6 +159,13 @@ function abrirConclusao(agendamento) {
     agendamento.nome +
     (agendamento.planoNome ? " | Plano: " + agendamento.planoNome : "");
 
+  // Lembra o barbeiro de conferir quem está usando o plano antes de concluir.
+  const avisoIdentidadePlano = document.getElementById("aviso-identidade-plano");
+
+  if (avisoIdentidadePlano) {
+    avisoIdentidadePlano.hidden = agendamento.categoria !== "plano";
+  }
+
   const servicosIncluidos = agendamento.servico
     .toLowerCase()
     .split("+")

@@ -30,9 +30,32 @@ const dataMinima = `${ano}-${mes}-${dia}`;
 
 campoData.min = dataMinima;
 
+const campoCodigoPlano = document.getElementById("campo-codigo-plano");
+const inputCodigoPlano = document.getElementById("codigo-plano");
+
+// O código só aparece (e só é obrigatório) para quem agenda pelo plano.
+function atualizarCampoCodigoPlano() {
+  const ehPlano = selectCategoria.value === "plano";
+
+  campoCodigoPlano.hidden = !ehPlano;
+  inputCodigoPlano.required = ehPlano;
+
+  if (!ehPlano) {
+    inputCodigoPlano.value = "";
+  }
+}
+
+selectCategoria.addEventListener("change", atualizarCampoCodigoPlano);
+
+// Aceita só números no código, mesmo se o cliente colar com espaços.
+inputCodigoPlano.addEventListener("input", function () {
+  inputCodigoPlano.value = inputCodigoPlano.value.replace(/\D/g, "").slice(0, 6);
+});
+
 for (let i = 0; i < botoesPlano.length; i++) {
   botoesPlano[i].addEventListener("click", function () {
     selectCategoria.value = "plano";
+    atualizarCampoCodigoPlano();
 
     cardAgendamento.scrollIntoView({
       behavior: "smooth",
@@ -234,6 +257,13 @@ formulario.addEventListener("submit", async function (evento) {
     const horario = document.getElementById("horario").value;
     const categoria = document.getElementById("categoria").value;
     const data = document.getElementById("data").value;
+    const codigoPlano = inputCodigoPlano.value.trim();
+
+    if (categoria === "plano" && !/^\d{6}$/.test(codigoPlano)) {
+      mensagemFormulario.textContent =
+        "Informe o código do plano com 6 dígitos. Se ainda não tem, peça na barbearia.";
+      return;
+    }
 
     const opcaoBarbeiroSelecionada =
       selectBarbeiro.options[selectBarbeiro.selectedIndex];
@@ -273,6 +303,7 @@ formulario.addEventListener("submit", async function (evento) {
         p_data: data,
         p_horario_inicio: horario,
         p_categoria: categoria,
+        p_codigo_plano: categoria === "plano" ? codigoPlano : null,
       },
     );
 
@@ -299,6 +330,13 @@ formulario.addEventListener("submit", async function (evento) {
     }
 
     const resumoAgendamento = agendamentoCriado[0];
+
+    // Código do plano errado ou bloqueado: o banco devolve a mensagem na
+    // coluna "erro" (em vez de um erro) para não desfazer a contagem de tentativas.
+    if (resumoAgendamento.erro) {
+      mensagemFormulario.textContent = resumoAgendamento.erro;
+      return;
+    }
 
     const precoNormalFormatado = Number(
       resumoAgendamento.preco_normal,
@@ -355,6 +393,7 @@ formulario.addEventListener("submit", async function (evento) {
     }
 
     formulario.reset();
+    atualizarCampoCodigoPlano();
     atualizarHorarios();
   } catch (erro) {
     console.error("Erro inesperado no agendamento:", erro);

@@ -7,6 +7,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { PGlite } = require("@electric-sql/pglite");
 const { btree_gist } = require("@electric-sql/pglite/contrib/btree_gist");
+const { pgcrypto } = require("@electric-sql/pglite/contrib/pgcrypto");
 
 const root = path.resolve(__dirname, "..");
 const pastaMigracoes = path.join(root, "migrations");
@@ -20,7 +21,7 @@ function ok(descricao) {
 }
 
 async function criarBanco({ incluirNova }) {
-  const db = new PGlite({ extensions: { btree_gist } });
+  const db = new PGlite({ extensions: { btree_gist, pgcrypto } });
   await db.exec(`
     create role anon; create role authenticated; create role service_role bypassrls;
     create schema auth; create table auth.users(id uuid primary key);
