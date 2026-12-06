@@ -17,6 +17,12 @@ A migração inicial reconstrói os objetos da aplicação e seus privilégios. 
 | `migrations/20261031030000_planos_vigencia_30_dias.sql` | Vigência por pagamento, ativação e renovação de 30 dias. |
 | `migrations/20261102000000_pontos_por_cobertura.sql` | Pontos somente por componentes realizados e cobertos, sobrancelha a R$ 10 e cobrança de adicionais avulsos. |
 | `migrations/20261102010000_catalogo_cinco_planos.sql` | Catálogo de cinco planos com preços e coberturas confirmados. |
+| `migrations/20261205000000_impedir_conflitos_agenda.sql` | Restrição de exclusão contra agendamentos sobrepostos e trigger que serializa bloqueios com agendamentos. |
+| `migrations/20261206000000_codigo_do_plano.sql` | Código do plano (hash), limite de tentativas e exigência do código para agendar pelo plano. |
+| `migrations/20261206010000_planos_perto_de_vencer.sql` | Lista de planos perto de vencer para os lembretes do painel. |
+| `migrations/20261207000000_revogar_permissoes_amplas.sql` | Remove permissões de tabela não usadas por `anon` e `authenticated`. |
+| `consultas/verificar_antes_de_aplicar.sql` | Conferência somente leitura antes das migrations de 05 a 07/12/2026. |
+| `consultas/inventario_permissoes.sql` | Inventário somente leitura das permissões de `anon` e `authenticated`. |
 | `consultas/aplicar_cinco_planos.sql` | Instalador manual das duas correções anteriores em uma única transação para o banco que já usa vigências de 30 dias. |
 | `snapshots/20261025_funcoes.sql` | As 16 definições exportadas, com corpos preservados. |
 | `snapshots/20261025_metadados.json` | Estrutura e permissões extraídas dos catálogos do PostgreSQL. |
@@ -37,7 +43,8 @@ Os snapshots SQL e JSON contêm definições da estrutura. A migração de vigê
 | `agendamentos` | Reservas e estado dos atendimentos. |
 | `atendimentos` | Histórico de serviços concluídos. |
 | `perfis` | Vínculo entre Supabase Auth, administrador e barbeiro. |
-| `clientes` | Clientes associados aos planos. |
+| `clientes` | Clientes associados aos planos, com o hash do código do plano. |
+| `tentativas_codigo_plano` | Códigos errados por telefone e bloqueio temporário; acessada só por funções. |
 | `planos` | Catálogo de planos mensais. |
 | `plano_servicos` | Descontos por serviço em cada plano. |
 | `assinaturas` | Plano contratado e período de vigência. |
@@ -47,8 +54,12 @@ Os snapshots SQL e JSON contêm definições da estrutura. A migração de vigê
 
 - `criar_agendamento` obtém duração, preço e pontos do serviço e valida o profissional, a categoria e a data.
 - Para planos, verifica assinatura ativa, vigência, pagamento confirmado que cubra a data agendada e desconto do serviço.
-- `criar_agendamento_com_resumo` retorna o preço normal, o desconto e o valor cobrado para a interface.
+- `criar_agendamento_com_resumo` é a única entrada do site para agendar. Para planos, confere o código do plano antes de chamar `criar_agendamento`, que deixou de ser exposta pela API. Retorna o preço normal, o desconto e o valor cobrado; um código errado ou bloqueado volta na coluna `erro`, sem lançar exceção, para não desfazer a contagem de tentativas.
+- Cinco códigos errados para o mesmo telefone em 15 minutos bloqueiam novas tentativas por 15 minutos. Toda falha de código recebe a mesma mensagem. `gerar_codigo_plano` cria um novo código (só a equipe) e libera o bloqueio.
 - O trigger `trg_validar_novo_agendamento` roda antes de cada inserção e valida expediente, bloqueios e sobreposição.
+- A restrição `agendamentos_sem_sobreposicao` (extensão `btree_gist`) recusa no próprio banco dois agendamentos não cancelados do mesmo barbeiro com horários que se cruzam. Horários vizinhos, como 09:00–09:30 e 09:30–10:00, são aceitos.
+- O trigger `trg_validar_bloqueio_sem_agendamentos` usa a mesma trava da linha do barbeiro que `criar_agendamento`, para um bloqueio e um agendamento simultâneos não passarem juntos.
+- `listar_planos_perto_de_vencer` lista, só para a equipe, assinaturas ativas que vencem nos próximos dias ou venceram há poucos dias, a partir de `assinaturas.data_fim`.
 - O trigger `trg_registrar_atendimento_concluido` registra a conclusão no histórico, protegido por uma chave única de agendamento.
 - As funções do painel verificam perfil ativo e restringem ações ao administrador ou ao barbeiro responsável.
 - O ranking considera somente os atendimentos de plano concluídos no mês, no fuso `America/Sao_Paulo`. Novos avulsos têm zero pontos no agendamento e na conclusão.
@@ -107,7 +118,9 @@ O painel permite ativação e renovação após confirmar o recebimento do pagam
 
 Esta migração inicial destina-se a um esquema sem as tabelas da aplicação. No projeto que já está funcionando, ela serve como baseline versionada; não deve ser executada novamente. O vínculo com o histórico remoto do Supabase CLI precisa ser feito separadamente antes de usar `db push` naquele projeto.
 
-Os grants por objeto foram preservados do export, incluindo privilégios amplos como `TRUNCATE`, `REFERENCES`, `TRIGGER` e `MAINTAIN` em algumas tabelas. RLS não substitui a revisão desses privilégios. As configurações globais, os defaults de papéis gerenciados, o conteúdo de Auth e as extensões do serviço ficam sob administração do Supabase.
+A migração inicial preserva os grants do export, incluindo privilégios amplos como `TRUNCATE`, `REFERENCES`, `TRIGGER` e `MAINTAIN`. A migração `20261207000000_revogar_permissoes_amplas.sql` os remove: `anon` e `authenticated` ficam só com `SELECT` em `servicos` e `barbeiros`, e a equipe com acesso a `perfis` conforme as políticas RLS. O resto passa por funções `SECURITY DEFINER`. `consultas/inventario_permissoes.sql` mostra as permissões reais do banco. As configurações globais, os defaults de papéis gerenciados, o conteúdo de Auth e as extensões do serviço ficam sob administração do Supabase.
+
+O Supabase concede por padrão acesso de `anon` e `authenticated` a tabelas e funções novas no schema `public`. Por isso, cada nova migration deve revogar explicitamente o que não for público, como as migrations recentes fazem.
 
 As funções antigas `listar_agendamentos_admin` e `listar_ranking_mensal` não verificam o usuário em seus corpos, mas o export confirma que `anon` e `authenticated` não podem executá-las. A migração preserva essa restrição.
 
@@ -139,7 +152,14 @@ A verificação confere tabelas, colunas, constraints, índices, identidades, po
 
 `validar_cinco_planos.cjs` verifica o catálogo atual, os cinco preços, cada cobertura, a preservação dos pagamentos e assinaturas, renovação com novo valor, pontuação e cobrança de serviços e adicionais, os cards públicos, o seletor real do painel e os caminhos de instalação com ou sem a correção anterior de pontos.
 
-Essa validação não cobre emissão de tokens pelo Supabase Auth, chamadas pela API HTTP, interface no navegador ou concorrência entre conexões. Essas etapas continuam pendentes em um projeto Supabase de desenvolvimento. Os testes não se conectam ao projeto remoto.
+Os testes seguintes aplicam todas as migrations em ordem e carregam as extensões `btree_gist` e `pgcrypto` do PGlite:
+
+- `validar_conflitos_agenda.cjs`: 15 verificações de sobreposição, horários vizinhos, cancelamento, bloqueios e da restrição recusando conflitos mesmo sem o trigger. Também confirma que a migração para sem aplicar nada se já existirem sobreposições.
+- `validar_codigo_plano.cjs`: 19 verificações do código do plano, incluindo hash, código certo e errado, mensagem única, bloqueio após cinco erros, novo código e permissões.
+- `validar_planos_perto_de_vencer.cjs`: 9 verificações de permissões, período listado e saída da lista após renovação ou reativação.
+- `validar_permissoes.cjs`: 22 verificações usando a própria consulta de inventário, garantindo que só o catálogo fica aberto e que o agendamento e o painel continuam funcionando.
+
+Essa validação não cobre emissão de tokens pelo Supabase Auth, chamadas pela API HTTP ou concorrência entre conexões reais: o PGlite usa uma única conexão, e a corrida é simulada desligando o trigger. Os testes não se conectam ao projeto remoto.
 
 ## Atualizar o export
 
