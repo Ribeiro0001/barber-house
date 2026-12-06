@@ -120,7 +120,11 @@ function atualizarPontosConclusao() {
 
       const preco = agendamentoEmConclusao.precosAdicionais[campo.value];
 
-      if (preco === null || preco === undefined || !Number.isFinite(Number(preco))) {
+      if (
+        preco === null ||
+        preco === undefined ||
+        !Number.isFinite(Number(preco))
+      ) {
         precoConfigurado = false;
       } else {
         valorTotal += Number(preco);
@@ -132,8 +136,10 @@ function atualizarPontosConclusao() {
     ? "Pontos do plano: " + totalPontos
     : "Atendimento avulso: 0 pontos no ranking";
   const textoValor = precoConfigurado
-    ? "Valor do atendimento: " + valorTotal.toLocaleString("pt-BR", {
-        style: "currency", currency: "BRL",
+    ? "Valor do atendimento: " +
+      valorTotal.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
       })
     : "Preço de um adicional não configurado. Confira o cadastro.";
 
@@ -147,8 +153,11 @@ function abrirConclusao(agendamento) {
   botaoConfirmarConclusao.disabled = false;
 
   servicoBaseConclusao.textContent =
-    agendamento.nome + " — " + agendamento.servico +
-    (agendamento.planoNome ? " | Plano " + agendamento.planoNome : "");
+    "Serviço agendado: " +
+    agendamento.servico +
+    " | Cliente: " +
+    agendamento.nome +
+    (agendamento.planoNome ? " | Plano: " + agendamento.planoNome : "");
 
   const servicosIncluidos = agendamento.servico
     .toLowerCase()
@@ -157,9 +166,22 @@ function abrirConclusao(agendamento) {
       return parte.trim();
     });
 
+  let temAdicionalDisponivel = false;
+
   for (const campo of camposAdicionais) {
-    campo.disabled = servicosIncluidos.includes(campo.value);
+    const jaIncluido = servicosIncluidos.includes(campo.value);
+
+    campo.checked = false;
+    campo.disabled = jaIncluido;
+    campo.closest("label").hidden = jaIncluido;
+
+    if (!jaIncluido) {
+      temAdicionalDisponivel = true;
+    }
   }
+
+  formularioConclusao.querySelector("fieldset").hidden =
+    !temAdicionalDisponivel;
 
   atualizarPontosConclusao();
   modalConclusao.showModal();
@@ -312,7 +334,8 @@ async function carregarAgendamentos() {
       preco: item.preco_cobrado,
       pontos: item.pontos_gerados,
       componentesCobertos: Array.isArray(item.componentes_cobertos)
-        ? item.componentes_cobertos : [],
+        ? item.componentes_cobertos
+        : [],
       planoNome: item.plano_nome,
       precosAdicionais: item.precos_adicionais || {},
     };
@@ -440,9 +463,11 @@ function exibirAgendamentos(lista) {
 
     const valorAtendimento = document.createElement("p");
     valorAtendimento.classList.add("detalhes-agenda");
-    valorAtendimento.textContent = "Valor do atendimento: " +
+    valorAtendimento.textContent =
+      "Valor do atendimento: " +
       Number(agendamento.preco).toLocaleString("pt-BR", {
-        style: "currency", currency: "BRL",
+        style: "currency",
+        currency: "BRL",
       });
 
     const statusAgendamento = document.createElement("p");
@@ -629,7 +654,6 @@ campoBloqueioDiaInteiro.addEventListener(
   atualizarCamposHorarioBloqueio,
 );
 
-
 function mostrarAvisoBloqueios(texto) {
   const aviso = document.createElement("p");
   aviso.classList.add("agenda-vazia");
@@ -684,7 +708,8 @@ async function carregarBloqueios() {
       periodo.classList.add("bloqueio-periodo");
       periodo.textContent = bloqueio.dia_inteiro
         ? "Dia inteiro"
-        : bloqueio.horario_inicio.slice(0, 5) + " às " +
+        : bloqueio.horario_inicio.slice(0, 5) +
+          " às " +
           bloqueio.horario_fim.slice(0, 5);
 
       const barbeiro = document.createElement("p");
@@ -797,8 +822,12 @@ formularioBloqueio.addEventListener("submit", async function (evento) {
     return;
   }
 
-  if (!diaInteiro && (!horarioInicio || !horarioFim || horarioFim <= horarioInicio)) {
-    mensagemBloqueio.textContent = "O horário final precisa ser maior que o inicial.";
+  if (
+    !diaInteiro &&
+    (!horarioInicio || !horarioFim || horarioFim <= horarioInicio)
+  ) {
+    mensagemBloqueio.textContent =
+      "O horário final precisa ser maior que o inicial.";
     return;
   }
 
@@ -813,14 +842,17 @@ formularioBloqueio.addEventListener("submit", async function (evento) {
   }
 
   try {
-    const { data: bloqueioId, error } = await clienteSupabase.rpc("criar_bloqueio", {
-      p_barbeiro_id: barbeiroId,
-      p_data: dataBloqueio,
-      p_dia_inteiro: diaInteiro,
-      p_horario_inicio: horarioInicio,
-      p_horario_fim: horarioFim,
-      p_motivo: motivo,
-    });
+    const { data: bloqueioId, error } = await clienteSupabase.rpc(
+      "criar_bloqueio",
+      {
+        p_barbeiro_id: barbeiroId,
+        p_data: dataBloqueio,
+        p_dia_inteiro: diaInteiro,
+        p_horario_inicio: horarioInicio,
+        p_horario_fim: horarioFim,
+        p_motivo: motivo,
+      },
+    );
 
     if (error) {
       throw error;

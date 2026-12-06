@@ -124,21 +124,32 @@ campoData.addEventListener("change", atualizarHorarios);
 selectBarbeiro.addEventListener("change", atualizarHorarios);
 selectServico.addEventListener("change", atualizarHorarios);
 
-function calcularHorarioFim(horarioInicio, duracaoMinutos) {
-  const partesHorario = horarioInicio.split(":");
+// Deixa só os dígitos e garante o código do Brasil (55), formato exigido
+// pelo wa.me. Retorna "" quando o número não parece válido.
+function numeroWhatsapp(valor) {
+  const digitos = String(valor || "").replace(/\D/g, "");
 
-  const horas = Number(partesHorario[0]);
-  const minutos = Number(partesHorario[1]);
+  if (digitos.length === 10 || digitos.length === 11) {
+    return "55" + digitos;
+  }
 
-  const totalMinutos = horas * 60 + minutos + duracaoMinutos;
+  if (
+    (digitos.length === 12 || digitos.length === 13) &&
+    digitos.startsWith("55")
+  ) {
+    return digitos;
+  }
 
-  const horaFinal = Math.floor(totalMinutos / 60);
-  const minutoFinal = totalMinutos % 60;
-
-  return `${String(horaFinal).padStart(2, "0")}:${String(minutoFinal).padStart(2, "0")}`;
+  return "";
 }
 
+// Cada busca de horários recebe um número. Se o cliente trocar a data ou o
+// barbeiro antes da resposta chegar, a resposta antiga é ignorada.
+let buscaHorariosAtual = 0;
+
 async function atualizarHorarios() {
+  const numeroDaBusca = ++buscaHorariosAtual;
+
   selectHorario.innerHTML = `<option value="">Selecione o horário</option>`;
 
   const dataSelecionada = campoData.value;
@@ -152,6 +163,9 @@ async function atualizarHorarios() {
   ) {
     return;
   }
+
+  selectHorario.options[0].textContent = "Carregando horários...";
+  selectHorario.disabled = true;
 
   const opcaoBarbeiro = selectBarbeiro.options[selectBarbeiro.selectedIndex];
 
@@ -168,6 +182,13 @@ async function atualizarHorarios() {
       p_data: dataSelecionada,
     },
   );
+
+  if (numeroDaBusca !== buscaHorariosAtual) {
+    return;
+  }
+
+  selectHorario.disabled = false;
+  selectHorario.options[0].textContent = "Selecione o horário";
 
   if (error) {
     console.error("Erro ao carregar horários:", error);
@@ -217,27 +238,30 @@ formulario.addEventListener("submit", async function (evento) {
     const opcaoBarbeiroSelecionada =
       selectBarbeiro.options[selectBarbeiro.selectedIndex];
 
-    const whatsappBarbeiro = opcaoBarbeiroSelecionada.dataset.whatsapp;
-    console.log("WhatsApp selecionado:", whatsappBarbeiro);
+    const whatsappBarbeiro = numeroWhatsapp(
+      opcaoBarbeiroSelecionada.dataset.whatsapp,
+    );
 
     const opcaoServicoSelecionada =
       selectServico.options[selectServico.selectedIndex];
 
     const barbeiroId = Number(opcaoBarbeiroSelecionada.dataset.id);
     const servicoId = Number(opcaoServicoSelecionada.dataset.id);
-    const duracaoMinutos = Number(opcaoServicoSelecionada.dataset.duracao);
-    const preco = Number(opcaoServicoSelecionada.dataset.preco);
-    const pontos = Number(opcaoServicoSelecionada.dataset.pontos);
-    const horarioFim = calcularHorarioFim(horario, duracaoMinutos);
 
-    console.log({
-      barbeiroId,
-      servicoId,
-      duracaoMinutos,
-      preco,
-      pontos,
-      horarioFim,
-    });
+    const digitosTelefone = telefone.replace(/\D/g, "");
+
+    if (digitosTelefone.length < 10 || digitosTelefone.length > 13) {
+      mensagemFormulario.textContent =
+        "Informe um WhatsApp válido com DDD, por exemplo (22) 99999-9999.";
+      return;
+    }
+
+    if (!horario) {
+      mensagemFormulario.textContent = "Escolha um horário disponível.";
+      return;
+    }
+
+    mensagemFormulario.textContent = "";
 
     const { data: agendamentoCriado, error } = await clienteSupabase.rpc(
       "criar_agendamento_com_resumo",
@@ -254,7 +278,22 @@ formulario.addEventListener("submit", async function (evento) {
 
     if (error) {
       console.error("Erro ao criar agendamento:", error);
-      mensagemFormulario.textContent = error.message;
+
+      // 23P01 = a restrição do banco recusou um horário sobreposto
+      // (acontece se outra pessoa confirmou o mesmo horário segundos antes).
+      mensagemFormulario.textContent =
+        error.code === "23P01"
+          ? "Este horário acabou de ser reservado. Escolha outro."
+          : error.message;
+
+      // Se o problema foi o horário, recarrega a lista para que o horário
+      // recém-ocupado desapareça. Outros erros mantêm a escolha do cliente.
+      if (
+        error.code === "23P01" ||
+        /horário|indisponível/i.test(error.message || "")
+      ) {
+        atualizarHorarios();
+      }
 
       return;
     }
@@ -304,12 +343,16 @@ formulario.addEventListener("submit", async function (evento) {
       `Horário: ${horario}\n` +
       `Valor: ${valorCobradoFormatado}`;
 
-    linkWhatsapp.href =
-      `https://wa.me/${whatsappBarbeiro}?text=` +
-      encodeURIComponent(mensagemWhatsapp);
+    // Sem um número válido cadastrado, o link não é exibido: o agendamento
+    // já está salvo no banco e aparece no painel da barbearia.
+    if (whatsappBarbeiro) {
+      linkWhatsapp.href =
+        `https://wa.me/${whatsappBarbeiro}?text=` +
+        encodeURIComponent(mensagemWhatsapp);
 
-    linkWhatsapp.textContent = `Enviar confirmação para ${barbeiro}`;
-    linkWhatsapp.hidden = false;
+      linkWhatsapp.textContent = `Enviar confirmação para ${barbeiro}`;
+      linkWhatsapp.hidden = false;
+    }
 
     formulario.reset();
     atualizarHorarios();
