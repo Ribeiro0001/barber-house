@@ -21,8 +21,10 @@ A migração inicial reconstrói os objetos da aplicação e seus privilégios. 
 | `migrations/20261206000000_codigo_do_plano.sql` | Código do plano (hash), limite de tentativas e exigência do código para agendar pelo plano. |
 | `migrations/20261206010000_planos_perto_de_vencer.sql` | Lista de planos perto de vencer para os lembretes do painel. |
 | `migrations/20261207000000_revogar_permissoes_amplas.sql` | Remove permissões de tabela não usadas por `anon` e `authenticated`. |
+| `migrations/20261208000000_avisos_telegram.sql` | Aviso no Telegram do barbeiro a cada novo agendamento (pg_net, token no Vault, tabela `telegram_destinos`). |
 | `consultas/verificar_antes_de_aplicar.sql` | Conferência somente leitura antes das migrations de 05 a 07/12/2026. |
 | `consultas/inventario_permissoes.sql` | Inventário somente leitura das permissões de `anon` e `authenticated`. |
+| `consultas/configurar_telegram.sql` | Guia comentado do bot: token no Vault, cadastro dos chats, teste de envio e troca de destinos. |
 | `consultas/aplicar_cinco_planos.sql` | Instalador manual das duas correções anteriores em uma única transação para o banco que já usa vigências de 30 dias. |
 | `snapshots/20261025_funcoes.sql` | As 16 definições exportadas, com corpos preservados. |
 | `snapshots/20261025_metadados.json` | Estrutura e permissões extraídas dos catálogos do PostgreSQL. |
@@ -158,6 +160,7 @@ Os testes seguintes aplicam todas as migrations em ordem e carregam as extensõe
 - `validar_codigo_plano.cjs`: 19 verificações do código do plano, incluindo hash, código certo e errado, mensagem única, bloqueio após cinco erros, novo código e permissões.
 - `validar_planos_perto_de_vencer.cjs`: 9 verificações de permissões, período listado e saída da lista após renovação ou reativação.
 - `validar_permissoes.cjs`: 22 verificações usando a própria consulta de inventário, garantindo que só o catálogo fica aberto e que o agendamento e o painel continuam funcionando.
+- `validar_avisos_telegram.cjs`: 27 verificações de quem recebe o aviso, texto da mensagem, agendamento recusado sem aviso, falha no envio sem bloquear o agendamento e permissões. O pg_net e o Vault são simulados; nenhuma mensagem real é enviada.
 
 Essa validação não cobre emissão de tokens pelo Supabase Auth, chamadas pela API HTTP ou concorrência entre conexões reais: o PGlite usa uma única conexão, e a corrida é simulada desligando o trigger. Os testes não se conectam ao projeto remoto.
 

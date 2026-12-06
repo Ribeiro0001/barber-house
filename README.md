@@ -15,6 +15,7 @@ Os atendimentos e planos eram registrados em um caderno, enquanto os agendamento
 - Agendamento avulso ou pelo plano, com valor calculado no banco.
 - Agendamento pelo plano exige o WhatsApp do cliente e o **código do plano** de 6 dígitos.
 - Link para enviar a confirmação do agendamento ao barbeiro pelo WhatsApp.
+- Aviso automático no **Telegram** do barbeiro a cada novo agendamento (e, se cadastrado, do dono).
 
 **Painel (equipe)**
 
@@ -26,7 +27,7 @@ Os atendimentos e planos eram registrados em um caderno, enquanto os agendamento
 - Lista de **planos perto de vencer** (próximos 7 dias ou vencidos há até 7 dias), com lembrete pronto pelo WhatsApp.
 - Ranking de pontos e cadastro, listagem e desativação de bloqueios de horário.
 
-As mensagens de WhatsApp usam links `wa.me`: o WhatsApp abre com o texto preenchido e quem envia é a pessoa. O sistema não envia mensagens sozinho.
+As mensagens de WhatsApp usam links `wa.me`: o WhatsApp abre com o texto preenchido e quem envia é a pessoa. A única mensagem automática é o aviso de novo agendamento para a equipe no Telegram, enviado pelo banco com um bot cujo token fica no Vault do Supabase (veja `supabase/consultas/configurar_telegram.sql`). Um problema nesse aviso nunca impede o agendamento.
 
 **Regras e proteções no banco**
 
