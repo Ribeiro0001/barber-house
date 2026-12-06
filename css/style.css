@@ -630,6 +630,7 @@ input[type="date"] {
 
 #resumo-plano,
 #mensagem-plano,
+#whatsapp-plano,
 #form-plano .confirmacao-pagamento-plano,
 #salvar-plano {
   grid-column: 1 / -1;
@@ -1087,4 +1088,47 @@ input[type="date"] {
     align-items: center;
     gap: 1rem;
   }
+}
+
+/* Planos perto de vencer */
+#painel-vencimentos {
+  margin-top: 1.5rem;
+}
+
+#painel-vencimentos > p:not(.destaque) {
+  color: #b5bac3;
+}
+
+#mensagem-vencimentos {
+  margin-top: 1rem;
+}
+
+.lista-vencimentos {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.item-vencimento {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: #0f1115;
+  border: 1px solid #30343d;
+  border-radius: 10px;
+}
+
+.item-vencimento-titulo {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.prazo-vencimento {
+  color: #e4c15d;
+}
+
+.prazo-vencido {
+  color: #f08a7e;
 }

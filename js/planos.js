@@ -309,6 +309,7 @@ formularioPlano.addEventListener("submit", async function (evento) {
 
     const operacao = operacaoPlanoPendente;
     salvandoPlano = true;
+    linkWhatsappPlano.hidden = true;
     atualizarBotaoPlano();
     mensagemPlano.textContent = "Confirmando o registro do pagamento...";
 
@@ -416,6 +417,22 @@ formularioPlano.addEventListener("submit", async function (evento) {
         codigo.nome_cliente,
       );
     }
+
+    linkWhatsappPlano.textContent =
+      codigo && typeof codigo === "object"
+        ? "Enviar plano e código pelo WhatsApp"
+        : "Enviar confirmação do plano pelo WhatsApp";
+
+    mostrarWhatsappCliente(
+      linkWhatsappPlano,
+      operacao.telefone,
+      mensagemPlanoAtivado(
+        operacao.nome,
+        resultado,
+        codigo && typeof codigo === "object" ? codigo.codigo : null,
+        typeof codigo === "string",
+      ),
+    );
   } catch (erro) {
     console.error("Falha no registro do plano:", erro);
 
@@ -499,6 +516,7 @@ formularioCodigoPlano.addEventListener("submit", async function (evento) {
   }
 
   botaoGerarCodigo.disabled = true;
+  linkWhatsappCodigo.hidden = true;
   mensagemCodigoPlano.textContent = "Gerando código...";
 
   try {
@@ -523,6 +541,11 @@ formularioCodigoPlano.addEventListener("submit", async function (evento) {
       resultado.codigo,
       resultado.nome_cliente,
     );
+    mostrarWhatsappCliente(
+      linkWhatsappCodigo,
+      telefone,
+      mensagemNovoCodigo(resultado.nome_cliente, resultado.codigo),
+    );
     formularioCodigoPlano.reset();
   } catch (erro) {
     console.error("Erro ao gerar código do plano:", erro);
@@ -534,3 +557,99 @@ formularioCodigoPlano.addEventListener("submit", async function (evento) {
     botaoGerarCodigo.disabled = false;
   }
 });
+
+// ---------------------------------------------------------------------------
+// Mensagem pronta para o cliente pelo WhatsApp.
+// O link só abre o WhatsApp com o texto preenchido: quem envia é o barbeiro.
+// ---------------------------------------------------------------------------
+const linkWhatsappPlano = document.getElementById("whatsapp-plano");
+const linkWhatsappCodigo = document.getElementById("whatsapp-codigo-plano");
+
+// Página de agendamento do mesmo site em que o painel está aberto.
+const enderecoAgendamento = new URL("index.html", window.location.href).href;
+
+// Deixa só os dígitos e garante o código do Brasil (55), formato do wa.me.
+function numeroWhatsappCliente(valor) {
+  const digitos = String(valor || "").replace(/\D/g, "");
+
+  if (digitos.length === 10 || digitos.length === 11) {
+    return "55" + digitos;
+  }
+
+  if (
+    (digitos.length === 12 || digitos.length === 13) &&
+    digitos.startsWith("55")
+  ) {
+    return digitos;
+  }
+
+  return "";
+}
+
+function instrucoesAgendamentoPlano() {
+  return (
+    "Para agendar pelo plano:\n" +
+    "1. Acesse " +
+    enderecoAgendamento +
+    "\n" +
+    '2. Em "Tipo de atendimento", escolha "Cliente de plano"\n' +
+    "3. Informe este WhatsApp e o código do plano"
+  );
+}
+
+function mensagemPlanoAtivado(nome, resultado, codigo, codigoFalhou) {
+  const linhas = [
+    "Olá, " + nome + "! Aqui é da Barber House.",
+    "",
+    (resultado.renovacao_antecipada
+      ? "Seu plano " + resultado.plano + " foi renovado. ✅"
+      : "Seu plano " + resultado.plano + " está ativo. ✅"),
+    "Válido de " +
+      formatarDataPlano(resultado.data_inicio_vigencia) +
+      " até " +
+      formatarDataPlano(resultado.data_fim_vigencia) +
+      ".",
+    "Valor pago: " + moedaPlano.format(Number(resultado.valor_pago)),
+    "",
+  ];
+
+  if (codigo) {
+    linhas.push("Seu código do plano: *" + codigo + "*", "");
+  } else if (!codigoFalhou) {
+    linhas.push("Continue usando o mesmo código do plano que você já recebeu.", "");
+  }
+
+  linhas.push(
+    instrucoesAgendamentoPlano(),
+    "",
+    "Guarde o código e não compartilhe com ninguém. Se esquecer, é só pedir um novo na barbearia.",
+  );
+
+  return linhas.join("\n");
+}
+
+function mensagemNovoCodigo(nome, codigo) {
+  return [
+    "Olá, " + nome + "! Aqui é da Barber House.",
+    "",
+    "Seu novo código do plano é: *" + codigo + "*",
+    "O código anterior não vale mais.",
+    "",
+    instrucoesAgendamentoPlano(),
+    "",
+    "Guarde o código e não compartilhe com ninguém.",
+  ].join("\n");
+}
+
+// Sem número válido, o botão não aparece: o barbeiro passa o código pessoalmente.
+function mostrarWhatsappCliente(link, telefone, mensagem) {
+  const numero = numeroWhatsappCliente(telefone);
+
+  if (!numero) {
+    link.hidden = true;
+    return;
+  }
+
+  link.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagem);
+  link.hidden = false;
+}

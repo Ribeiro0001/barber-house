@@ -600,6 +600,7 @@ async function iniciarAgenda() {
     carregarRanking(),
     carregarPlanosPainel(),
     carregarBloqueios(),
+    carregarVencimentos(),
   ]);
 
   for (const resultado of resultados) {

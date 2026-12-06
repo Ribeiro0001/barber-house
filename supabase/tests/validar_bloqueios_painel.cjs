@@ -79,6 +79,7 @@ function app(tipo = "admin") {
     window: {location:{replace() {}}},
     console: {log() {},error() {}},
     carregarPlanosPainel: async () => { state.plans++; },
+    carregarVencimentos: async () => {},
     clienteSupabase: {
       auth: {getSession: async () => ({data:{session:{user:{id:"teste"}}},error:null}), signOut: async () => ({error:null})},
       from: () => query,

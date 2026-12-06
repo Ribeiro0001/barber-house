@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="css/style.css?v=5" />
+    <link rel="stylesheet" href="css/style.css?v=7" />
 
     <script
       src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
@@ -12,8 +12,9 @@
     ></script>
 
     <script src="js/supabase.js?v=3" defer></script>
-    <script src="js/planos.js?v=2" defer></script>
-    <script src="js/agenda.js?v=6" defer></script>
+    <script src="js/planos.js?v=3" defer></script>
+    <script src="js/vencimentos.js?v=1" defer></script>
+    <script src="js/agenda.js?v=7" defer></script>
 
     <title>Agenda | Barber House</title>
   </head>
@@ -194,6 +195,16 @@
           </button>
 
           <p id="mensagem-plano" aria-live="polite"></p>
+
+          <a
+            id="whatsapp-plano"
+            class="botao-whatsapp"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+            >Enviar plano e código pelo WhatsApp</a
+          >
         </form>
 
         <form id="form-codigo-plano">
@@ -219,7 +230,29 @@
           <button type="submit" id="gerar-codigo-plano">Gerar novo código</button>
 
           <p id="mensagem-codigo-plano" aria-live="polite"></p>
+
+          <a
+            id="whatsapp-codigo-plano"
+            class="botao-whatsapp"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+            >Enviar novo código pelo WhatsApp</a
+          >
         </form>
+      </section>
+
+      <section class="painel-agenda" id="painel-vencimentos">
+        <p class="destaque">LEMBRETES</p>
+        <h2>Planos perto de vencer</h2>
+        <p>
+          Planos que vencem nos próximos 7 dias ou venceram há até 7 dias e
+          ainda não foram renovados.
+        </p>
+
+        <p id="mensagem-vencimentos" aria-live="polite">Carregando...</p>
+        <ul id="lista-vencimentos" class="lista-vencimentos"></ul>
       </section>
     </main>
     <dialog id="modal-conclusao" aria-labelledby="titulo-conclusao">
