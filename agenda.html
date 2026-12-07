@@ -5,7 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="icon" type="image/png" href="img/favicon.png" />
-    <link rel="stylesheet" href="css/style.css?v=11" />
+    <link rel="manifest" href="equipe.webmanifest" />
+    <meta name="theme-color" content="#111317" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Gb2corte" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css?v=12" />
 
     <script
       src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
@@ -19,6 +26,7 @@
     <script src="js/balcao.js?v=1" defer></script>
     <script src="js/financeiro.js?v=1" defer></script>
     <script src="js/agenda.js?v=8" defer></script>
+    <script src="js/app.js?v=1" defer></script>
 
     <title>Agenda | Barbearia Gb2corte</title>
   </head>
@@ -37,6 +45,23 @@
         <h1>Agenda de atendimentos</h1>
         <p>Acompanhe os horários e atendimentos da equipe.</p>
       </section>
+
+      <aside id="dica-instalar" class="dica-instalar" hidden>
+        <img src="img/app-192.png" alt="" width="48" height="48" />
+        <div>
+          <strong>Abra o painel com um toque</strong>
+          <p id="dica-instalar-texto">
+            Adicione o painel à tela inicial do celular. Ele abre direto aqui,
+            sem precisar entrar de novo.
+          </p>
+        </div>
+        <div class="dica-instalar-acoes">
+          <button type="button" id="botao-instalar" hidden>Instalar</button>
+          <button type="button" id="fechar-dica-instalar" class="botao-secundario">
+            Agora não
+          </button>
+        </div>
+      </aside>
 
       <nav class="abas-painel" aria-label="Seções do painel">
         <a href="#aba-agenda" data-aba="aba-agenda">Agenda</a>

@@ -2713,3 +2713,44 @@ html:has(.pagina-publica) {
     font-size: 0.85rem;
   }
 }
+
+/* ===== PAINEL: DICA DE INSTALAR COMO APP ===== */
+
+.dica-instalar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), #16191f);
+}
+
+.dica-instalar img {
+  border-radius: 12px;
+}
+
+.dica-instalar p {
+  margin-top: 0.2rem;
+  color: #d8dbe2;
+  font-size: 0.9rem;
+}
+
+.dica-instalar-acoes {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.5rem;
+}
+
+#botao-instalar {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e4c15d, #b98a22);
+  color: #111317;
+  font-weight: 800;
+  cursor: pointer;
+}
