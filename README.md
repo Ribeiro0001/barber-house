@@ -1,6 +1,8 @@
-# Barber House
+# Barber House — Barbearia Gb2corte
 
-Sistema web de agendamento e acompanhamento de atendimentos para uma barbearia real. Projeto em desenvolvimento, com frontend em HTML, CSS e JavaScript e backend gerenciado no Supabase.
+Sistema web de agendamento e acompanhamento de atendimentos para uma barbearia real, a Barbearia Gb2corte (Cidade Praiana, Rio das Ostras — RJ).
+
+Site: https://ribeiro0001.github.io/barber-house/ Projeto em desenvolvimento, com frontend em HTML, CSS e JavaScript e backend gerenciado no Supabase.
 
 ## Problema e proposta
 
@@ -10,22 +12,27 @@ Os atendimentos e planos eram registrados em um caderno, enquanto os agendamento
 
 **Página pública (clientes)**
 
-- Planos de 30 dias e formulário de agendamento: serviço, barbeiro, data e horário.
+- Página da Gb2corte: serviços e preços lidos do banco, planos, Instagram e localização com link para o Google Maps. Contatos centralizados em `js/contatos.js`.
+- Planos de 30 dias com o passo a passo para assinar e formulário de agendamento: serviço, barbeiro, data e horário.
 - Horários livres calculados no banco a partir do expediente, dos bloqueios e dos agendamentos existentes.
 - Agendamento avulso ou pelo plano, com valor calculado no banco.
 - Agendamento pelo plano exige o WhatsApp do cliente e o **código do plano** de 6 dígitos.
-- Link para enviar a confirmação do agendamento ao barbeiro pelo WhatsApp.
+- Tela de confirmação com o resumo do agendamento e link para falar com o barbeiro pelo WhatsApp.
 - Aviso automático no **Telegram** do barbeiro a cada novo agendamento (e, se cadastrado, do dono).
 
 **Painel (equipe)**
 
-- Login por e-mail e senha usando Supabase Auth, com acesso por perfil (admin ou barbeiro).
+- Login por e-mail e senha usando Supabase Auth, com acesso por perfil (admin ou barbeiro). O login fica guardado no aparelho.
+- Pode ser instalado na tela inicial do celular como app (`equipe.webmanifest`): abre direto na agenda, em tela cheia.
+- Painel em abas: **Agenda**, **Na hora**, **Planos** e **Financeiro** (só o dono).
 - Agenda com filtros por data, profissional e status; conclusão com adicionais e cancelamento.
 - Aviso para conferir a identidade do cliente ao concluir um atendimento pelo plano.
 - Ativação e renovação de planos após o pagamento recebido, com mensagem pronta para o cliente pelo WhatsApp (validade, código e como agendar).
 - Geração de um novo código do plano quando o cliente esquecer.
 - Lista de **planos perto de vencer** (próximos 7 dias ou vencidos há até 7 dias), com lembrete pronto pelo WhatsApp.
 - Ranking de pontos e cadastro, listagem e desativação de bloqueios de horário.
+- **Atendimento na hora**: registra quem chegou sem agendamento (avulso ou de plano). O banco confere o plano pelo telefone e calcula valor e pontos; não ocupa horário na agenda.
+- **Despesas e financeiro** (só o dono): lançamento, edição e exclusão de despesas; resumo do período com entradas (serviços e planos), despesas, saldo e totais por barbeiro.
 
 As mensagens de WhatsApp usam links `wa.me`: o WhatsApp abre com o texto preenchido e quem envia é a pessoa. A única mensagem automática é o aviso de novo agendamento para a equipe no Telegram, enviado pelo banco com um bot cujo token fica no Vault do Supabase (veja `supabase/consultas/configurar_telegram.sql`). Um problema nesse aviso nunca impede o agendamento.
 
@@ -35,6 +42,7 @@ As mensagens de WhatsApp usam links `wa.me`: o WhatsApp abre com o texto preench
 - Bloqueios e agendamentos do mesmo barbeiro são gravados um de cada vez, para um não passar por cima do outro.
 - O código do plano é guardado apenas como hash. Cinco códigos errados em 15 minutos bloqueiam novas tentativas para aquele telefone, e toda falha recebe a mesma mensagem, sem revelar quem tem plano.
 - Visitantes só leem diretamente o catálogo (`servicos` e `barbeiros`). Todo o resto passa por funções do banco que conferem o perfil de quem chama.
+- Despesas e financeiro só respondem ao perfil admin; a tabela `despesas` não é acessível diretamente por nenhum papel público.
 
 As funções SQL incluem regras de assinatura, vigência de 30 dias, pagamento, pontuação, duração do serviço e acesso por perfil. Triggers validam novos agendamentos, bloqueios, a data de conclusão e a cobertura dos planos, e registram os atendimentos concluídos. A estrutura do banco, as migrations e os testes estão documentados em [supabase/](supabase/README.md).
 
@@ -57,14 +65,21 @@ Os dados de negócio ficam no PostgreSQL. O projeto não possui um servidor Node
 | --- | --- |
 | `index.html` | Página pública e formulário de agendamento. |
 | `login.html` | Autenticação da equipe. |
-| `agenda.html` | Painel de atendimentos, ranking, bloqueios, planos e vencimentos. |
+| `agenda.html` | Painel em abas: agenda, atendimento na hora, planos e financeiro. |
+| `equipe.webmanifest` | Configuração do painel como app na tela inicial do celular. |
 | `css/style.css` | Estilos das páginas. |
 | `js/supabase.js` | Configuração do cliente Supabase (URL e chave pública). |
+| `js/contatos.js` | Endereço, Instagram e demais contatos da página pública. |
+| `js/pagina.js` | Menu, lista de serviços e animações da página pública. |
 | `js/agendamento.js` | Catálogos, horários, código do plano e envio do agendamento. |
 | `js/login.js` | Envio das credenciais e tratamento do login. |
 | `js/agenda.js` | Sessão, perfil, filtros e ações do painel. |
 | `js/planos.js` | Ativação e renovação de planos, código do plano e mensagens de WhatsApp. |
 | `js/vencimentos.js` | Lista de planos perto de vencer e lembretes de WhatsApp. |
+| `js/abas.js` | Troca de abas do painel. |
+| `js/balcao.js` | Atendimento na hora (sem agendamento). |
+| `js/financeiro.js` | Resumo financeiro e despesas (só o dono). |
+| `js/app.js` | Dica para instalar o painel na tela inicial. |
 | `supabase/` | Migrations, consultas de conferência, testes e documentação do banco. |
 
 ## Executar o frontend
@@ -93,6 +108,7 @@ Quando uma mudança envolve banco e site juntos:
 
 - Testar a concorrência real (duas confirmações no mesmo horário ao mesmo tempo) no Supabase.
 - Recriar o banco em um projeto Supabase de desenvolvimento, para testar mudanças sem usar a produção.
+- Registrar a forma de pagamento (Pix, dinheiro, cartão) dos atendimentos, para o fechamento do caixa.
 - Registrar no painel quais lembretes de vencimento já foram enviados.
 - Definir as regras de troca de plano durante uma vigência ativa.
 - Evoluir o controle dos planos e a distribuição dos valores entre os barbeiros.
