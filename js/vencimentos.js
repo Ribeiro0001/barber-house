@@ -16,7 +16,7 @@ function descreverPrazo(dias) {
 function mensagemLembretePlano(item) {
   const dataFim = formatarDataPlano(item.data_fim);
   const preco = moedaPlano.format(Number(item.preco_mensal));
-  const linhas = ["Olá, " + item.nome_cliente + "! Aqui é da Barber House.", ""];
+  const linhas = ["Olá, " + item.nome_cliente + "! Aqui é da Barbearia Gb2corte.", ""];
 
   if (item.dias_restantes >= 0) {
     linhas.push(

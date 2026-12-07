@@ -587,7 +587,15 @@ async function iniciarAgenda() {
     return;
   }
 
-  if (perfilUsuario.tipo === "admin") {
+  const ehDono = perfilUsuario.tipo === "admin";
+
+  if (ehDono) {
+    iniciarFinanceiro();
+  }
+
+  configurarAbas(ehDono);
+
+  if (ehDono) {
     await carregarfiltroBarbeiros();
   } else {
     configurarInterfaceBarbeiro();
@@ -601,6 +609,7 @@ async function iniciarAgenda() {
     carregarPlanosPainel(),
     carregarBloqueios(),
     carregarVencimentos(),
+    iniciarBalcao(perfilUsuario),
   ]);
 
   for (const resultado of resultados) {

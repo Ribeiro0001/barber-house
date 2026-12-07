@@ -22,6 +22,7 @@ A migração inicial reconstrói os objetos da aplicação e seus privilégios. 
 | `migrations/20261206010000_planos_perto_de_vencer.sql` | Lista de planos perto de vencer para os lembretes do painel. |
 | `migrations/20261207000000_revogar_permissoes_amplas.sql` | Remove permissões de tabela não usadas por `anon` e `authenticated`. |
 | `migrations/20261208000000_avisos_telegram.sql` | Aviso no Telegram do barbeiro a cada novo agendamento (pg_net, token no Vault, tabela `telegram_destinos`). |
+| `migrations/20261209000000_balcao_despesas_financeiro.sql` | Atendimento sem agendamento (balcão, avulso ou plano), tabela `despesas` e `resumo_financeiro`. Despesas e financeiro só para o dono (admin), sempre por funções. |
 | `consultas/verificar_antes_de_aplicar.sql` | Conferência somente leitura antes das migrations de 05 a 07/12/2026. |
 | `consultas/inventario_permissoes.sql` | Inventário somente leitura das permissões de `anon` e `authenticated`. |
 | `consultas/configurar_telegram.sql` | Guia comentado do bot: token no Vault, cadastro dos chats, teste de envio e troca de destinos. |
@@ -161,6 +162,7 @@ Os testes seguintes aplicam todas as migrations em ordem e carregam as extensõe
 - `validar_planos_perto_de_vencer.cjs`: 9 verificações de permissões, período listado e saída da lista após renovação ou reativação.
 - `validar_permissoes.cjs`: 22 verificações usando a própria consulta de inventário, garantindo que só o catálogo fica aberto e que o agendamento e o painel continuam funcionando.
 - `validar_avisos_telegram.cjs`: 27 verificações de quem recebe o aviso, texto da mensagem, agendamento recusado sem aviso, falha no envio sem bloquear o agendamento e permissões. O pg_net e o Vault são simulados; nenhuma mensagem real é enviada.
+- `validar_balcao_financeiro.cjs`: 49 verificações do atendimento na hora (avulso, plano, toque duplo, barbeiro só registra os seus, desfazer só no mesmo dia), despesas e resumo financeiro (só o dono, valores e permissões).
 
 Essa validação não cobre emissão de tokens pelo Supabase Auth, chamadas pela API HTTP ou concorrência entre conexões reais: o PGlite usa uma única conexão, e a corrida é simulada desligando o trigger. Os testes não se conectam ao projeto remoto.
 

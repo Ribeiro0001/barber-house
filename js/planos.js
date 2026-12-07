@@ -599,7 +599,7 @@ function instrucoesAgendamentoPlano() {
 
 function mensagemPlanoAtivado(nome, resultado, codigo, codigoFalhou) {
   const linhas = [
-    "Olá, " + nome + "! Aqui é da Barber House.",
+    "Olá, " + nome + "! Aqui é da Barbearia Gb2corte.",
     "",
     (resultado.renovacao_antecipada
       ? "Seu plano " + resultado.plano + " foi renovado. ✅"
@@ -630,7 +630,7 @@ function mensagemPlanoAtivado(nome, resultado, codigo, codigoFalhou) {
 
 function mensagemNovoCodigo(nome, codigo) {
   return [
-    "Olá, " + nome + "! Aqui é da Barber House.",
+    "Olá, " + nome + "! Aqui é da Barbearia Gb2corte.",
     "",
     "Seu novo código do plano é: *" + codigo + "*",
     "O código anterior não vale mais.",

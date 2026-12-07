@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="css/style.css?v=7" />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="stylesheet" href="css/style.css?v=11" />
 
     <script
       src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
@@ -12,15 +13,18 @@
     ></script>
 
     <script src="js/supabase.js?v=3" defer></script>
-    <script src="js/planos.js?v=3" defer></script>
-    <script src="js/vencimentos.js?v=1" defer></script>
-    <script src="js/agenda.js?v=7" defer></script>
+    <script src="js/planos.js?v=4" defer></script>
+    <script src="js/vencimentos.js?v=2" defer></script>
+    <script src="js/abas.js?v=1" defer></script>
+    <script src="js/balcao.js?v=1" defer></script>
+    <script src="js/financeiro.js?v=1" defer></script>
+    <script src="js/agenda.js?v=8" defer></script>
 
-    <title>Agenda | Barber House</title>
+    <title>Agenda | Barbearia Gb2corte</title>
   </head>
   <body class="pagina-painel">
     <header class="cabecalho">
-      <a href="index.html" class="logo">Barber House</a>
+      <a href="index.html" class="logo">Gb2corte</a>
       <nav class="menu">
         <a href="index.html">Novo agendamento</a>
         <button type="button" id="botao-sair">Sair</button>
@@ -33,7 +37,15 @@
         <h1>Agenda de atendimentos</h1>
         <p>Acompanhe os horários e atendimentos da equipe.</p>
       </section>
-      <div class="conteudo-painel">
+
+      <nav class="abas-painel" aria-label="Seções do painel">
+        <a href="#aba-agenda" data-aba="aba-agenda">Agenda</a>
+        <a href="#aba-balcao" data-aba="aba-balcao">Na hora</a>
+        <a href="#aba-planos" data-aba="aba-planos">Planos</a>
+        <a href="#aba-financeiro" data-aba="aba-financeiro" hidden>Financeiro</a>
+      </nav>
+
+      <div class="conteudo-painel conteudo-aba" id="aba-agenda">
         <div class="coluna-agenda">
           <section class="painel-agenda">
             <div class="filtros-agenda">
@@ -136,6 +148,77 @@
           </div>
         </section>
       </div>
+
+      <section class="painel-agenda conteudo-aba" id="aba-balcao" hidden>
+        <p class="destaque">SEM AGENDAMENTO</p>
+        <h2>Atendimento na hora</h2>
+        <p>
+          Cliente chegou sem horário marcado? Registre aqui. Não ocupa horário
+          na agenda e entra no financeiro e no ranking.
+        </p>
+
+        <form id="form-balcao">
+          <fieldset class="escolha-tipo">
+            <legend>Tipo de cliente</legend>
+            <label>
+              <input type="radio" name="tipo-balcao" value="avulso" checked />
+              Avulso
+            </label>
+            <label>
+              <input type="radio" name="tipo-balcao" value="plano" />
+              Cliente de plano
+            </label>
+          </fieldset>
+
+          <div class="campo" id="campo-balcao-barbeiro">
+            <label for="balcao-barbeiro">Barbeiro</label>
+            <select id="balcao-barbeiro">
+              <option value="">Selecione o barbeiro</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="balcao-servico">Serviço</label>
+            <select id="balcao-servico" required>
+              <option value="">Carregando serviços...</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="balcao-telefone">
+              WhatsApp do cliente
+              <span id="balcao-telefone-opcional">(opcional)</span>
+            </label>
+            <input
+              type="tel"
+              id="balcao-telefone"
+              inputmode="tel"
+              autocomplete="off"
+              placeholder="(22) 99999-9999"
+              maxlength="22"
+            />
+          </div>
+
+          <div class="campo">
+            <label for="balcao-nome">Nome do cliente (opcional)</label>
+            <input type="text" id="balcao-nome" autocomplete="off" maxlength="120" />
+          </div>
+
+          <p id="balcao-previa" class="balcao-previa" aria-live="polite"></p>
+
+          <button type="submit" id="salvar-balcao" disabled>Registrar atendimento</button>
+
+          <p id="mensagem-balcao" aria-live="polite"></p>
+        </form>
+
+        <div class="cabecalho-lista-bloqueios">
+          <h3>Registrados hoje</h3>
+          <p id="total-balcao" class="total-balcao"></p>
+        </div>
+        <div id="lista-balcao" class="lista-bloqueios" aria-live="polite"></div>
+      </section>
+
+      <div class="conteudo-aba" id="aba-planos" hidden>
       <section class="painel-agenda" id="painel-planos">
         <p class="destaque">PLANOS DE CLIENTES</p>
         <h2>Ativar ou renovar plano</h2>
@@ -254,6 +337,124 @@
         <p id="mensagem-vencimentos" aria-live="polite">Carregando...</p>
         <ul id="lista-vencimentos" class="lista-vencimentos"></ul>
       </section>
+      </div>
+
+      <div class="conteudo-aba" id="aba-financeiro" hidden>
+        <section class="painel-agenda" id="painel-financeiro">
+          <p class="destaque">SÓ O DONO VÊ ESTA ABA</p>
+          <h2>Financeiro</h2>
+
+          <div class="atalhos-periodo" role="group" aria-label="Período rápido">
+            <button type="button" class="botao-secundario" data-periodo="hoje">Hoje</button>
+            <button type="button" class="botao-secundario" data-periodo="mes">Este mês</button>
+            <button type="button" class="botao-secundario" data-periodo="mes-passado">Mês passado</button>
+          </div>
+
+          <div class="periodo-financeiro">
+            <div class="campo">
+              <label for="financeiro-inicio">De</label>
+              <input type="date" id="financeiro-inicio" />
+            </div>
+            <div class="campo">
+              <label for="financeiro-fim">Até</label>
+              <input type="date" id="financeiro-fim" />
+            </div>
+          </div>
+
+          <p id="mensagem-financeiro" aria-live="polite"></p>
+
+          <div class="cartoes-financeiro">
+            <div class="cartao-financeiro">
+              <span>Entradas</span>
+              <strong id="fin-entradas">—</strong>
+            </div>
+            <div class="cartao-financeiro cartao-despesas">
+              <span>Despesas</span>
+              <strong id="fin-despesas">—</strong>
+            </div>
+            <div class="cartao-financeiro cartao-saldo">
+              <span>Saldo</span>
+              <strong id="fin-saldo">—</strong>
+            </div>
+          </div>
+
+          <h3>De onde veio o dinheiro</h3>
+          <ul id="fin-detalhes" class="lista-financeiro"></ul>
+
+          <h3>Por barbeiro</h3>
+          <ul id="fin-barbeiros" class="lista-financeiro"></ul>
+
+          <h3>Despesas por categoria</h3>
+          <ul id="fin-categorias" class="lista-financeiro"></ul>
+
+          <p class="nota-financeiro">
+            Conta só o que foi registrado no sistema: atendimentos concluídos
+            (agendados e na hora), pagamentos de planos e despesas lançadas.
+            Atendimento de plano só soma em serviços quando o cliente pagou algo
+            a mais.
+          </p>
+        </section>
+
+        <section class="painel-agenda" id="painel-despesas">
+          <p class="destaque">SAÍDAS</p>
+          <h2 id="titulo-despesa">Lançar despesa</h2>
+
+          <form id="form-despesa">
+            <div class="campo">
+              <label for="despesa-data">Data</label>
+              <input type="date" id="despesa-data" required />
+            </div>
+
+            <div class="campo">
+              <label for="despesa-categoria">Categoria</label>
+              <select id="despesa-categoria" required>
+                <option value="">Selecione</option>
+                <option value="aluguel">Aluguel</option>
+                <option value="produtos">Produtos</option>
+                <option value="contas">Contas (luz, água, internet)</option>
+                <option value="equipamentos">Equipamentos e manutenção</option>
+                <option value="equipe">Pagamento da equipe</option>
+                <option value="outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="despesa-descricao">Descrição</label>
+              <input
+                type="text"
+                id="despesa-descricao"
+                maxlength="120"
+                placeholder="Ex.: conta de luz de novembro"
+                required
+              />
+            </div>
+
+            <div class="campo">
+              <label for="despesa-valor">Valor (R$)</label>
+              <input
+                type="text"
+                id="despesa-valor"
+                inputmode="decimal"
+                placeholder="0,00"
+                autocomplete="off"
+                required
+              />
+            </div>
+
+            <button type="submit" id="salvar-despesa">Salvar despesa</button>
+            <button type="button" id="cancelar-edicao-despesa" class="botao-secundario" hidden>
+              Cancelar edição
+            </button>
+
+            <p id="mensagem-despesa" aria-live="polite"></p>
+          </form>
+
+          <div class="cabecalho-lista-bloqueios">
+            <h3>Despesas do período</h3>
+          </div>
+          <ul id="lista-despesas" class="lista-bloqueios lista-despesas"></ul>
+        </section>
+      </div>
     </main>
     <dialog id="modal-conclusao" aria-labelledby="titulo-conclusao">
       <form id="form-conclusao">
