@@ -2754,3 +2754,26 @@ html:has(.pagina-publica) {
   font-weight: 800;
   cursor: pointer;
 }
+
+/* ===== iPHONE: CAMPOS DE DATA E HORA ===== */
+/* O Safari do iPhone dá aos campos de data/hora uma largura mínima própria,
+   maior que o cartão, e eles vazavam pela borda. Isto os prende à largura
+   do campo e alinha o texto à esquerda, como os outros campos. */
+
+input[type="date"],
+input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  line-height: 1.25;
+}
+
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
