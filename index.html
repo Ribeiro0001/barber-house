@@ -21,7 +21,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js" defer></script>
     <script src="js/contatos.js?v=2" defer></script>
-    <script src="js/agendamento.js?v=5" defer></script>
+    <script src="js/agendamento.js?v=6" defer></script>
     <script src="js/pagina.js?v=2" defer></script>
   </head>
   <body class="pagina-publica">
@@ -295,6 +295,7 @@
             <dl id="confirmacao-resumo" class="confirmacao-resumo"></dl>
             <p id="confirmacao-aviso" class="confirmacao-aviso"></p>
             <div class="confirmacao-acoes">
+              <a href="#localizacao" class="botao botao-contorno">Como chegar</a>
               <a
                 id="link-whatsapp"
                 class="botao-whatsapp"
@@ -302,9 +303,8 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 hidden
-                >Mandar mensagem ao barbeiro</a
+                >Remarcar ou cancelar</a
               >
-              <a href="#localizacao" class="botao botao-contorno">Como chegar</a>
               <button type="button" id="novo-agendamento" class="botao-texto">
                 Fazer outro agendamento
               </button>

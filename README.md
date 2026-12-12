@@ -17,7 +17,7 @@ Os atendimentos e planos eram registrados em um caderno, enquanto os agendamento
 - Horários livres calculados no banco a partir do expediente, dos bloqueios e dos agendamentos existentes.
 - Agendamento avulso ou pelo plano, com valor calculado no banco.
 - Agendamento pelo plano exige o WhatsApp do cliente e o **código do plano** de 6 dígitos.
-- Tela de confirmação com o resumo do agendamento e link para falar com o barbeiro pelo WhatsApp.
+- Tela de confirmação com o resumo do agendamento e um botão de WhatsApp para o cliente remarcar ou cancelar com o barbeiro (o aviso do novo horário já chega pelo Telegram).
 - Aviso automático no **Telegram** do barbeiro a cada novo agendamento (e, se cadastrado, do dono).
 
 **Painel (equipe)**

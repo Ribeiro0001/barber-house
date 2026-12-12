@@ -61,16 +61,20 @@ function mostrarConfirmacao(dados) {
     confirmacaoResumo.appendChild(linha);
   }
 
+  // O barbeiro já vê o horário na agenda (e recebe o aviso no Telegram),
+  // então o WhatsApp aqui serve só para o cliente remarcar ou cancelar.
   if (dados.linkWhatsapp) {
     linkWhatsapp.href = dados.linkWhatsapp;
-    linkWhatsapp.textContent = `Mandar mensagem para ${dados.barbeiro}`;
+    linkWhatsapp.textContent = `Remarcar ou cancelar com ${dados.barbeiro}`;
     linkWhatsapp.hidden = false;
     confirmacaoAviso.textContent =
-      "Precisa desmarcar ou mudar o horário? Avise o barbeiro pelo WhatsApp.";
+      `Seu horário já está na agenda do ${dados.barbeiro}, não precisa avisar. ` +
+      "Se não puder vir, avise pelo WhatsApp.";
   } else {
     linkWhatsapp.hidden = true;
     confirmacaoAviso.textContent =
-      "Precisa desmarcar ou mudar o horário? Avise a barbearia.";
+      `Seu horário já está na agenda do ${dados.barbeiro}. ` +
+      "Se não puder vir, avise a barbearia.";
   }
 
   mensagemFormulario.textContent = "";
@@ -453,13 +457,14 @@ formulario.addEventListener("submit", async function (evento) {
 
     const nomeServico = servico.replace(" (a partir de)", "");
 
+    // Mensagem pronta para o cliente remarcar ou cancelar. O aviso do novo
+    // agendamento já chega ao barbeiro pelo Telegram, sem o cliente fazer nada.
     const mensagemWhatsapp =
-      `Olá, ${barbeiro}! Fiz um agendamento pela Barbearia Gb2corte.\n\n` +
+      `Olá, ${barbeiro}! Preciso remarcar ou cancelar meu horário na Barbearia Gb2corte.\n\n` +
       `Cliente: ${nome}\n` +
       `Serviço: ${nomeServico}\n` +
       `Data: ${dataFormatada}\n` +
-      `Horário: ${horario}\n` +
-      `Valor: ${valorCobradoFormatado}`;
+      `Horário: ${horario}`;
 
     // Sem um número válido cadastrado, o botão não aparece: o agendamento
     // já está salvo no banco, aparece no painel e o barbeiro é avisado no Telegram.
