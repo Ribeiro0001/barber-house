@@ -510,6 +510,17 @@ function exibirAgendamentos(lista) {
     botaoCancelar.classList.add("botao-cancelar");
 
     botaoCancelar.addEventListener("click", async function () {
+      // No celular é fácil tocar sem querer, e o cancelamento não tem volta:
+      // o horário fica livre para outro cliente.
+      const confirmado = window.confirm(
+        `Cancelar o horário das ${agendamento.horario} de ${agendamento.nome}? ` +
+          "O horário fica livre para outro cliente.",
+      );
+
+      if (!confirmado) {
+        return;
+      }
+
       botaoCancelar.disabled = true;
 
       await atualizarStatusAgendamento(agendamento.id, "cancelado");

@@ -281,6 +281,7 @@ formularioBalcao.addEventListener("submit", async function (evento) {
     previaBalcao.textContent = "";
 
     await carregarListaBalcao();
+    atualizarRankingPainel();
   } catch (erro) {
     console.error("Erro ao registrar atendimento na hora:", erro);
     mensagemBalcao.textContent = textoErroBalcao(erro);
@@ -388,4 +389,14 @@ async function desfazerBalcao(item, botao) {
   mensagemBalcao.textContent = "Registro desfeito.";
   mensagemBalcao.className = "";
   await carregarListaBalcao();
+  atualizarRankingPainel();
+}
+
+// Um atendimento de plano na hora muda os pontos do mês. Sem isto, o
+// ranking da aba Agenda só mostraria a mudança ao recarregar a página.
+// carregarRanking fica em js/agenda.js, carregado na mesma página.
+function atualizarRankingPainel() {
+  if (typeof carregarRanking === "function") {
+    carregarRanking();
+  }
 }
