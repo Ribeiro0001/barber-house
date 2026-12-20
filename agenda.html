@@ -4,15 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="icon" type="image/png" href="img/favicon.png?v=2" />
     <link rel="manifest" href="equipe.webmanifest" />
     <meta name="theme-color" content="#111317" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="Gb2corte" />
-    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
-    <link rel="stylesheet" href="css/style.css?v=13" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2" />
+    <link rel="stylesheet" href="css/style.css?v=15" />
 
     <script
       src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
@@ -24,8 +24,8 @@
     <script src="js/vencimentos.js?v=2" defer></script>
     <script src="js/abas.js?v=1" defer></script>
     <script src="js/balcao.js?v=2" defer></script>
-    <script src="js/financeiro.js?v=1" defer></script>
-    <script src="js/agenda.js?v=9" defer></script>
+    <script src="js/financeiro.js?v=2" defer></script>
+    <script src="js/agenda.js?v=10" defer></script>
     <script src="js/app.js?v=1" defer></script>
 
     <title>Agenda | Barbearia Gb2corte</title>
@@ -47,7 +47,7 @@
       </section>
 
       <aside id="dica-instalar" class="dica-instalar" hidden>
-        <img src="img/app-192.png" alt="" width="48" height="48" />
+        <img src="img/app-192.png?v=2" alt="" width="48" height="48" />
         <div>
           <strong>Abra o painel com um toque</strong>
           <p id="dica-instalar-texto">
@@ -57,7 +57,11 @@
         </div>
         <div class="dica-instalar-acoes">
           <button type="button" id="botao-instalar" hidden>Instalar</button>
-          <button type="button" id="fechar-dica-instalar" class="botao-secundario">
+          <button
+            type="button"
+            id="fechar-dica-instalar"
+            class="botao-secundario"
+          >
             Agora não
           </button>
         </div>
@@ -67,7 +71,9 @@
         <a href="#aba-agenda" data-aba="aba-agenda">Agenda</a>
         <a href="#aba-balcao" data-aba="aba-balcao">Na hora</a>
         <a href="#aba-planos" data-aba="aba-planos">Planos</a>
-        <a href="#aba-financeiro" data-aba="aba-financeiro" hidden>Financeiro</a>
+        <a href="#aba-financeiro" data-aba="aba-financeiro" hidden
+          >Financeiro</a
+        >
       </nav>
 
       <div class="conteudo-painel conteudo-aba" id="aba-agenda">
@@ -158,17 +164,30 @@
               />
             </div>
 
-            <button type="submit" id="salvar-bloqueio" disabled>Adicionar bloqueio</button>
+            <button type="submit" id="salvar-bloqueio" disabled>
+              Adicionar bloqueio
+            </button>
 
             <p id="mensagem-bloqueio" aria-live="polite"></p>
           </form>
 
           <div class="cabecalho-lista-bloqueios">
             <h3>Próximos bloqueios</h3>
-            <button type="button" id="atualizar-bloqueios" class="botao-secundario">Atualizar</button>
+            <button
+              type="button"
+              id="atualizar-bloqueios"
+              class="botao-secundario"
+            >
+              Atualizar
+            </button>
           </div>
 
-          <div id="lista-bloqueios" class="lista-bloqueios" aria-live="polite" aria-busy="true">
+          <div
+            id="lista-bloqueios"
+            class="lista-bloqueios"
+            aria-live="polite"
+            aria-busy="true"
+          >
             <p class="agenda-vazia">Carregando bloqueios...</p>
           </div>
         </section>
@@ -226,12 +245,19 @@
 
           <div class="campo">
             <label for="balcao-nome">Nome do cliente (opcional)</label>
-            <input type="text" id="balcao-nome" autocomplete="off" maxlength="120" />
+            <input
+              type="text"
+              id="balcao-nome"
+              autocomplete="off"
+              maxlength="120"
+            />
           </div>
 
           <p id="balcao-previa" class="balcao-previa" aria-live="polite"></p>
 
-          <button type="submit" id="salvar-balcao" disabled>Registrar atendimento</button>
+          <button type="submit" id="salvar-balcao" disabled>
+            Registrar atendimento
+          </button>
 
           <p id="mensagem-balcao" aria-live="polite"></p>
         </form>
@@ -244,124 +270,127 @@
       </section>
 
       <div class="conteudo-aba" id="aba-planos" hidden>
-      <section class="painel-agenda" id="painel-planos">
-        <p class="destaque">PLANOS DE CLIENTES</p>
-        <h2>Ativar ou renovar plano</h2>
-        <p>Registre o pagamento recebido para liberar a validade do plano.</p>
+        <section class="painel-agenda" id="painel-planos">
+          <p class="destaque">PLANOS DE CLIENTES</p>
+          <h2>Ativar ou renovar plano</h2>
+          <p>Registre o pagamento recebido para liberar a validade do plano.</p>
 
-        <form id="form-plano">
-          <div class="campo">
-            <label for="nome-cliente-plano">Nome do cliente</label>
-            <input
-              type="text"
-              id="nome-cliente-plano"
-              autocomplete="name"
-              maxlength="120"
-              required
-            />
-          </div>
+          <form id="form-plano">
+            <div class="campo">
+              <label for="nome-cliente-plano">Nome do cliente</label>
+              <input
+                type="text"
+                id="nome-cliente-plano"
+                autocomplete="name"
+                maxlength="120"
+                required
+              />
+            </div>
 
-          <div class="campo">
-            <label for="telefone-cliente-plano">WhatsApp do cliente</label>
-            <input
-              type="tel"
-              id="telefone-cliente-plano"
-              autocomplete="tel"
-              inputmode="tel"
-              placeholder="(22) 99999-9999"
-              maxlength="22"
-              required
-            />
-          </div>
+            <div class="campo">
+              <label for="telefone-cliente-plano">WhatsApp do cliente</label>
+              <input
+                type="tel"
+                id="telefone-cliente-plano"
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder="(22) 99999-9999"
+                maxlength="22"
+                required
+              />
+            </div>
 
-          <div class="campo">
-            <label for="plano-cliente">Plano</label>
-            <select id="plano-cliente" required disabled>
-              <option value="">Carregando planos...</option>
-            </select>
-          </div>
+            <div class="campo">
+              <label for="plano-cliente">Plano</label>
+              <select id="plano-cliente" required disabled>
+                <option value="">Carregando planos...</option>
+              </select>
+            </div>
 
-          <div class="campo">
-            <label for="forma-pagamento-plano">Forma de pagamento</label>
-            <select id="forma-pagamento-plano" required>
-              <option value="">Selecione</option>
-              <option value="pix">Pix</option>
-              <option value="dinheiro">Dinheiro</option>
-              <option value="cartao">Cartão</option>
-            </select>
-          </div>
+            <div class="campo">
+              <label for="forma-pagamento-plano">Forma de pagamento</label>
+              <select id="forma-pagamento-plano" required>
+                <option value="">Selecione</option>
+                <option value="pix">Pix</option>
+                <option value="dinheiro">Dinheiro</option>
+                <option value="cartao">Cartão</option>
+              </select>
+            </div>
 
-          <p id="resumo-plano" aria-live="polite"></p>
+            <p id="resumo-plano" aria-live="polite"></p>
 
-          <label class="confirmacao-pagamento-plano">
-            <input type="checkbox" id="pagamento-plano-recebido" required />
-            Confirmo que recebi o pagamento deste plano.
-          </label>
+            <label class="confirmacao-pagamento-plano">
+              <input type="checkbox" id="pagamento-plano-recebido" required />
+              Confirmo que recebi o pagamento deste plano.
+            </label>
 
-          <button type="submit" id="salvar-plano" disabled>
-            Registrar pagamento e ativar/renovar
-          </button>
+            <button type="submit" id="salvar-plano" disabled>
+              Registrar pagamento e ativar/renovar
+            </button>
 
-          <p id="mensagem-plano" aria-live="polite"></p>
+            <p id="mensagem-plano" aria-live="polite"></p>
 
-          <a
-            id="whatsapp-plano"
-            class="botao-whatsapp"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            hidden
-            >Enviar plano e código pelo WhatsApp</a
-          >
-        </form>
+            <a
+              id="whatsapp-plano"
+              class="botao-whatsapp"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+              >Enviar plano e código pelo WhatsApp</a
+            >
+          </form>
 
-        <form id="form-codigo-plano">
-          <h3>Código do plano</h3>
+          <form id="form-codigo-plano">
+            <h3>Código do plano</h3>
+            <p>
+              O cliente usa este código para agendar pelo plano. Gere um novo se
+              ele ainda não tiver ou se esquecer. O código anterior deixa de
+              valer.
+            </p>
+
+            <div class="campo">
+              <label for="telefone-codigo-plano">WhatsApp do cliente</label>
+              <input
+                type="tel"
+                id="telefone-codigo-plano"
+                autocomplete="off"
+                inputmode="tel"
+                placeholder="(22) 99999-9999"
+                maxlength="22"
+                required
+              />
+            </div>
+
+            <button type="submit" id="gerar-codigo-plano">
+              Gerar novo código
+            </button>
+
+            <p id="mensagem-codigo-plano" aria-live="polite"></p>
+
+            <a
+              id="whatsapp-codigo-plano"
+              class="botao-whatsapp"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+              >Enviar novo código pelo WhatsApp</a
+            >
+          </form>
+        </section>
+
+        <section class="painel-agenda" id="painel-vencimentos">
+          <p class="destaque">LEMBRETES</p>
+          <h2>Planos perto de vencer</h2>
           <p>
-            O cliente usa este código para agendar pelo plano. Gere um novo se
-            ele ainda não tiver ou se esquecer. O código anterior deixa de valer.
+            Planos que vencem nos próximos 7 dias ou venceram há até 7 dias e
+            ainda não foram renovados.
           </p>
 
-          <div class="campo">
-            <label for="telefone-codigo-plano">WhatsApp do cliente</label>
-            <input
-              type="tel"
-              id="telefone-codigo-plano"
-              autocomplete="off"
-              inputmode="tel"
-              placeholder="(22) 99999-9999"
-              maxlength="22"
-              required
-            />
-          </div>
-
-          <button type="submit" id="gerar-codigo-plano">Gerar novo código</button>
-
-          <p id="mensagem-codigo-plano" aria-live="polite"></p>
-
-          <a
-            id="whatsapp-codigo-plano"
-            class="botao-whatsapp"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            hidden
-            >Enviar novo código pelo WhatsApp</a
-          >
-        </form>
-      </section>
-
-      <section class="painel-agenda" id="painel-vencimentos">
-        <p class="destaque">LEMBRETES</p>
-        <h2>Planos perto de vencer</h2>
-        <p>
-          Planos que vencem nos próximos 7 dias ou venceram há até 7 dias e
-          ainda não foram renovados.
-        </p>
-
-        <p id="mensagem-vencimentos" aria-live="polite">Carregando...</p>
-        <ul id="lista-vencimentos" class="lista-vencimentos"></ul>
-      </section>
+          <p id="mensagem-vencimentos" aria-live="polite">Carregando...</p>
+          <ul id="lista-vencimentos" class="lista-vencimentos"></ul>
+        </section>
       </div>
 
       <div class="conteudo-aba" id="aba-financeiro" hidden>
@@ -370,9 +399,19 @@
           <h2>Financeiro</h2>
 
           <div class="atalhos-periodo" role="group" aria-label="Período rápido">
-            <button type="button" class="botao-secundario" data-periodo="hoje">Hoje</button>
-            <button type="button" class="botao-secundario" data-periodo="mes">Este mês</button>
-            <button type="button" class="botao-secundario" data-periodo="mes-passado">Mês passado</button>
+            <button type="button" class="botao-secundario" data-periodo="hoje">
+              Hoje
+            </button>
+            <button type="button" class="botao-secundario" data-periodo="mes">
+              Este mês
+            </button>
+            <button
+              type="button"
+              class="botao-secundario"
+              data-periodo="mes-passado"
+            >
+              Mês passado
+            </button>
           </div>
 
           <div class="periodo-financeiro">
@@ -467,7 +506,12 @@
             </div>
 
             <button type="submit" id="salvar-despesa">Salvar despesa</button>
-            <button type="button" id="cancelar-edicao-despesa" class="botao-secundario" hidden>
+            <button
+              type="button"
+              id="cancelar-edicao-despesa"
+              class="botao-secundario"
+              hidden
+            >
               Cancelar edição
             </button>
 
@@ -492,7 +536,10 @@
           feche esta janela e cancele o agendamento.
         </p>
 
-        <p>Os adicionais só geram pontos quando estão incluídos no plano do cliente.</p>
+        <p>
+          Atendimento pelo plano vale os pontos do plano. Adicionais fora do
+          plano são cobrados e não geram pontos.
+        </p>
 
         <fieldset>
           <legend>Teve algum serviço adicional?</legend>

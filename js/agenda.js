@@ -91,12 +91,6 @@ const camposAdicionais = formularioConclusao.querySelectorAll(
   'input[name="adicionais"]',
 );
 
-const pontosAdicionais = {
-  pezinho: 10,
-  barba: 20,
-  sobrancelha: 10,
-};
-
 let agendamentoEmConclusao = null;
 
 let conclusaoEmAndamento = false;
@@ -107,17 +101,12 @@ function atualizarPontosConclusao() {
   }
 
   const peloPlano = agendamentoEmConclusao.categoria === "plano";
-  const cobertos = agendamentoEmConclusao.componentesCobertos;
   let totalPontos = peloPlano ? Number(agendamentoEmConclusao.pontos) : 0;
   let valorTotal = Number(agendamentoEmConclusao.preco);
   let precoConfigurado = Number.isFinite(valorTotal);
 
   for (const campo of camposAdicionais) {
     if (campo.checked && !campo.disabled) {
-      if (peloPlano && cobertos.includes(campo.value)) {
-        totalPontos += pontosAdicionais[campo.value];
-      }
-
       const preco = agendamentoEmConclusao.precosAdicionais[campo.value];
 
       if (
@@ -160,7 +149,9 @@ function abrirConclusao(agendamento) {
     (agendamento.planoNome ? " | Plano: " + agendamento.planoNome : "");
 
   // Lembra o barbeiro de conferir quem está usando o plano antes de concluir.
-  const avisoIdentidadePlano = document.getElementById("aviso-identidade-plano");
+  const avisoIdentidadePlano = document.getElementById(
+    "aviso-identidade-plano",
+  );
 
   if (avisoIdentidadePlano) {
     avisoIdentidadePlano.hidden = agendamento.categoria !== "plano";
