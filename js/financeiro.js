@@ -90,7 +90,9 @@ function textoErroFinanceiro(erro) {
   return "Não foi possível carregar agora. Confira a internet e tente de novo.";
 }
 
-function itemLista(rotulo, valor, extra) {
+// Linha do resumo. Com "lancamentos", a linha vira um <details>: tocar
+// nela abre a lista do que entrou naquele total e quem registrou cada item.
+function itemLista(rotulo, valor, extra, lancamentos) {
   const li = document.createElement("li");
   const nome = document.createElement("span");
   const numero = document.createElement("strong");
@@ -104,8 +106,62 @@ function itemLista(rotulo, valor, extra) {
     nome.appendChild(detalhe);
   }
   numero.textContent = valor;
-  li.append(nome, numero);
+
+  if (!lancamentos || lancamentos.length === 0) {
+    li.append(nome, numero);
+    return li;
+  }
+
+  const detalhes = document.createElement("details");
+  const resumo = document.createElement("summary");
+  const historico = document.createElement("ol");
+
+  historico.className = "historico-financeiro";
+  lancamentos.forEach(function (l) {
+    historico.appendChild(itemHistorico(l));
+  });
+
+  resumo.append(nome, numero);
+  detalhes.append(resumo, historico);
+  li.className = "com-historico";
+  li.appendChild(detalhes);
   return li;
+}
+
+const nomesOrigem = { na_hora: "Na hora", agendamento: "Agendado" };
+const nomesFormaPagamento = { pix: "Pix", dinheiro: "Dinheiro", cartao: "Cartão" };
+
+// Um lançamento: "Corte · R$ 30,00" e embaixo "19/12 às 14:32 · João · Eriky · Na hora · por Ana".
+function itemHistorico(l) {
+  const item = document.createElement("li");
+  const titulo = document.createElement("span");
+  const detalhe = document.createElement("small");
+  const quando = new Date(l.registrado_em);
+  const dia =
+    l.tipo === "despesa"
+      ? new Date(l.data + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
+      : quando.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) +
+        " às " +
+        quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+  titulo.textContent =
+    String(l.descricao || "").replace(" (a partir de)", "") +
+    " · " +
+    moedaFinanceiro.format(Number(l.valor));
+
+  detalhe.textContent = [
+    dia,
+    l.cliente,
+    l.barbeiro,
+    nomesOrigem[l.origem],
+    nomesFormaPagamento[l.forma_pagamento] || l.forma_pagamento,
+    l.registrado_por ? "por " + l.registrado_por : "quem registrou não foi guardado",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  item.append(titulo, detalhe);
+  return item;
 }
 
 async function carregarFinanceiro() {
@@ -120,13 +176,20 @@ async function carregarFinanceiro() {
 
   mensagemFinanceiro.textContent = "Carregando...";
 
-  const [resumo, despesas] = await Promise.all([
+  const [resumo, despesas, lancamentos] = await Promise.all([
     clienteSupabase.rpc("resumo_financeiro", { p_inicio: inicio, p_fim: fim }),
     clienteSupabase.rpc("listar_despesas", { p_inicio: inicio, p_fim: fim }),
+    clienteSupabase.rpc("listar_lancamentos_financeiro", { p_inicio: inicio, p_fim: fim }),
   ]);
 
   if (versao !== versaoFinanceiro) {
     return;
+  }
+
+  // Sem o histórico (ex.: migração ainda não aplicada), o resumo aparece
+  // como antes, só sem abrir os detalhes.
+  if (lancamentos.error) {
+    console.error("Erro ao listar lançamentos:", lancamentos.error);
   }
 
   if (resumo.error) {
@@ -134,7 +197,7 @@ async function carregarFinanceiro() {
     mensagemFinanceiro.textContent = textoErroFinanceiro(resumo.error);
   } else {
     mensagemFinanceiro.textContent = "";
-    mostrarResumo(resumo.data);
+    mostrarResumo(resumo.data, lancamentos.error ? null : lancamentos.data || []);
   }
 
   if (despesas.error) {
@@ -146,8 +209,17 @@ async function carregarFinanceiro() {
   }
 }
 
-function mostrarResumo(r) {
+function mostrarResumo(r, lancamentos) {
   const saldo = Number(r.saldo);
+
+  // Filtra os lançamentos de cada linha; null quando o histórico não carregou.
+  function filtrar(condicao) {
+    return lancamentos ? lancamentos.filter(condicao) : null;
+  }
+
+  const ehAtendimento = function (l) {
+    return l.tipo === "avulso" || l.tipo === "plano";
+  };
 
   finEntradas.textContent = moedaFinanceiro.format(Number(r.entradas));
   finDespesas.textContent = moedaFinanceiro.format(Number(r.despesas));
@@ -159,16 +231,19 @@ function mostrarResumo(r) {
       "Serviços avulsos",
       moedaFinanceiro.format(Number(r.servicos_avulsos)),
       r.qtd_avulsos + " atendimento(s)",
+      filtrar((l) => l.tipo === "avulso"),
     ),
     itemLista(
       "Planos vendidos e renovados",
       moedaFinanceiro.format(Number(r.planos_recebidos)),
       r.qtd_planos + " pagamento(s)",
+      filtrar((l) => l.tipo === "pagamento_plano"),
     ),
     itemLista(
       "Extras pagos por clientes de plano",
       moedaFinanceiro.format(Number(r.servicos_plano)),
       r.qtd_plano + " atendimento(s) de plano",
+      filtrar((l) => l.tipo === "plano"),
     ),
   );
 
@@ -182,6 +257,7 @@ function mostrarResumo(r) {
         b.nome,
         moedaFinanceiro.format(Number(b.valor)),
         b.atendimentos + " atendimento(s), " + b.atendimentos_plano + " de plano",
+        filtrar((l) => ehAtendimento(l) && l.barbeiro === b.nome),
       ),
     );
   });
@@ -192,7 +268,12 @@ function mostrarResumo(r) {
   }
   r.despesas_por_categoria.forEach(function (c) {
     finCategorias.appendChild(
-      itemLista(nomesCategorias[c.categoria] || c.categoria, moedaFinanceiro.format(Number(c.total))),
+      itemLista(
+        nomesCategorias[c.categoria] || c.categoria,
+        moedaFinanceiro.format(Number(c.total)),
+        null,
+        filtrar((l) => l.tipo === "despesa" && l.categoria === c.categoria),
+      ),
     );
   });
 }
