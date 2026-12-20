@@ -1,3 +1,18 @@
+/* Cor de destaque do login e do painel. Para trocar a cor do sistema,
+   mude só aqui (a página pública tem as suas em .pagina-publica).
+   --destaque-rgb é a mesma cor em números, para usar com transparência:
+   rgba(var(--destaque-rgb), 0.2). */
+:root {
+  --destaque: #2f80ed;
+  --destaque-claro: #5b9cf2;
+  --destaque-escuro: #1a5fc8;
+  --destaque-rgb: 47, 128, 237;
+  /* Fundo dos botões cheios: um pouco mais escuro que --destaque para o
+     texto branco ter contraste suficiente (4,7:1). */
+  --destaque-botao: #1f6fe0;
+  --texto-sobre-destaque: #ffffff;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -33,15 +48,15 @@ select {
 }
 
 .logo {
-  color: #d4af37;
+  color: var(--destaque);
   font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: 0.04rem;
 }
 
 .menu a {
-  background-color: #d4af37;
-  color: #111317;
+  background-color: var(--destaque-botao);
+  color: var(--texto-sobre-destaque);
   padding: 0.7rem 1rem;
   border-radius: 8px;
   font-weight: 700;
@@ -59,7 +74,7 @@ select {
 }
 
 .destaque {
-  color: #d4af37;
+  color: var(--destaque);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.18rem;
@@ -94,7 +109,7 @@ select {
 
 .apresentacao li::before {
   content: "✓";
-  color: #d4af37;
+  color: var(--destaque);
   font-weight: 700;
 }
 
@@ -111,7 +126,7 @@ select {
 }
 
 .titulo-formulario p {
-  color: #d4af37;
+  color: var(--destaque);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12rem;
@@ -164,8 +179,8 @@ select {
 
 .campo input:focus,
 .campo select:focus {
-  border-color: #d4af37;
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+  border-color: var(--destaque);
+  box-shadow: 0 0 0 3px rgba(var(--destaque-rgb), 0.15);
 }
 
 #form-agendamento button {
@@ -177,8 +192,8 @@ select {
   border: none;
   border-radius: 10px;
 
-  background: linear-gradient(135deg, #e4c15d, #b98a22);
-  color: #111317;
+  background: linear-gradient(135deg, var(--destaque-botao), var(--destaque-escuro));
+  color: var(--texto-sobre-destaque);
 
   font-size: 1rem;
   font-weight: 800;
@@ -193,7 +208,7 @@ select {
 
 #form-agendamento button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 12px 24px rgba(var(--destaque-rgb), 0.2);
   filter: brightness(1.08);
 }
 
@@ -247,7 +262,7 @@ select {
 }
 
 .preco-plano {
-  color: #d4af37;
+  color: var(--destaque);
   font-size: 1.75rem;
   font-weight: 800;
 }
@@ -259,8 +274,8 @@ select {
 
 .botao-plano {
   background-color: transparent;
-  border: 1px solid #d4af37;
-  color: #d4af37;
+  border: 1px solid var(--destaque);
+  color: var(--destaque);
   padding: 0.75rem 0.9rem;
   border-radius: 8px;
   font-weight: 700;
@@ -272,20 +287,20 @@ select {
 }
 
 .botao-plano:hover {
-  background-color: #d4af37;
-  color: #111317;
+  background-color: var(--destaque-botao);
+  color: var(--texto-sobre-destaque);
   transform: translateY(-2px);
 }
 
 .plano:hover {
   transform: translateY(-6px);
-  border-color: #d4af37;
+  border-color: var(--destaque);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
 }
 
 .plano-destaque {
-  border-color: #d4af37;
-  background: linear-gradient(180deg, rgba(212, 175, 55, 0.12), #16191f);
+  border-color: var(--destaque);
+  background: linear-gradient(180deg, rgba(var(--destaque-rgb), 0.12), #16191f);
 }
 
 input[type="date"] {
@@ -329,7 +344,7 @@ input[type="date"] {
 }
 
 .resumo-agenda {
-  color: #d4af37;
+  color: var(--destaque);
   font-size: 0.9rem;
   font-weight: 700;
   margin-bottom: 1rem;
@@ -343,7 +358,7 @@ input[type="date"] {
 .card-agenda {
   background-color: #0f1115;
   border: 1px solid #30343d;
-  border-left: 4px solid #d4af37;
+  border-left: 4px solid var(--destaque);
   border-radius: 10px;
   padding: 1.25rem;
 }
@@ -423,8 +438,8 @@ input[type="date"] {
   padding: 0.9rem;
   border: none;
   border-radius: 8px;
-  background-color: #d4af37;
-  color: #111317;
+  background-color: var(--destaque-botao);
+  color: var(--texto-sobre-destaque);
   font-weight: 800;
   cursor: pointer;
 }
@@ -516,8 +531,8 @@ input[type="date"] {
 }
 
 .ranking-lider {
-  border-color: #d4af37;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), #0f1115);
+  border-color: var(--destaque);
+  background: linear-gradient(135deg, rgba(var(--destaque-rgb), 0.14), #0f1115);
 }
 
 .ranking-posicao {
@@ -525,7 +540,7 @@ input[type="date"] {
   font-size: 1.6rem;
   font-weight: 800;
   text-align: center;
-  color: #d4af37;
+  color: var(--destaque);
 }
 
 .ranking-informacoes h3 {
@@ -637,7 +652,7 @@ input[type="date"] {
 }
 
 #resumo-plano {
-  color: #d4af37;
+  color: var(--destaque);
   font-weight: 600;
 }
 
@@ -666,7 +681,7 @@ input[type="date"] {
   width: 1.15rem;
   height: 1.15rem;
   margin-top: 0.15rem;
-  accent-color: #d4af37;
+  accent-color: var(--destaque);
 }
 
 #salvar-plano {
@@ -675,8 +690,8 @@ input[type="date"] {
   padding: 0.95rem 1rem;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, #e4c15d, #b98a22);
-  color: #111317;
+  background: linear-gradient(135deg, var(--destaque-botao), var(--destaque-escuro));
+  color: var(--texto-sobre-destaque);
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.5;
@@ -695,7 +710,7 @@ input[type="date"] {
 
 #salvar-plano:focus-visible,
 #pagamento-plano-recebido:focus-visible {
-  outline: 3px solid #e4c15d;
+  outline: 3px solid var(--destaque-claro);
   outline-offset: 3px;
 }
 
@@ -738,10 +753,10 @@ input[type="date"] {
   width: 100%;
   min-height: 48px;
   padding: 0.95rem 1rem;
-  border: 1px solid #d4af37;
+  border: 1px solid var(--destaque);
   border-radius: 10px;
   background: transparent;
-  color: #e4c15d;
+  color: var(--destaque-claro);
   font-size: 1rem;
   font-weight: 800;
   cursor: pointer;
@@ -761,7 +776,7 @@ input[type="date"] {
 .codigo-plano-gerado {
   display: block;
   margin-top: 0.35rem;
-  color: #d4af37;
+  color: var(--destaque);
   font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: 0.3em;
@@ -769,9 +784,9 @@ input[type="date"] {
 
 #aviso-identidade-plano {
   padding: 0.75rem 1rem;
-  border: 1px solid #d4af37;
+  border: 1px solid var(--destaque);
   border-radius: 8px;
-  color: #e4c15d;
+  color: var(--destaque-claro);
 }
 
 /* Organizacao do painel e disponibilidade */
@@ -861,7 +876,7 @@ input[type="date"] {
   min-height: 0;
   margin: 0;
   padding: 0;
-  accent-color: #d4af37;
+  accent-color: var(--destaque);
 }
 
 #salvar-bloqueio,
@@ -876,8 +891,8 @@ input[type="date"] {
   padding: 0.95rem 1rem;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, #e4c15d, #b98a22);
-  color: #111317;
+  background: linear-gradient(135deg, var(--destaque-botao), var(--destaque-escuro));
+  color: var(--texto-sobre-destaque);
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.5;
@@ -917,7 +932,7 @@ input[type="date"] {
 
 .pagina-painel button:focus-visible,
 #bloqueio-dia-inteiro:focus-visible {
-  outline: 3px solid #e4c15d;
+  outline: 3px solid var(--destaque-claro);
   outline-offset: 3px;
 }
 
@@ -949,7 +964,7 @@ input[type="date"] {
 .card-bloqueio {
   padding: 1rem;
   border: 1px solid #30343d;
-  border-left: 3px solid #d4af37;
+  border-left: 3px solid var(--destaque);
   border-radius: 10px;
   background-color: #0f1115;
   overflow-wrap: anywhere;
@@ -961,7 +976,7 @@ input[type="date"] {
 
 .bloqueio-periodo {
   margin-top: 0.25rem;
-  color: #d4af37;
+  color: var(--destaque);
   font-weight: 700;
 }
 
@@ -1042,7 +1057,7 @@ input[type="date"] {
 #form-conclusao input[type="checkbox"] {
   width: 1.15rem;
   height: 1.15rem;
-  accent-color: #d4af37;
+  accent-color: var(--destaque);
 }
 
 #form-conclusao label:has(input:disabled) {
@@ -1126,7 +1141,7 @@ input[type="date"] {
 }
 
 .prazo-vencimento {
-  color: #e4c15d;
+  color: var(--destaque-claro);
 }
 
 .prazo-vencido {
@@ -1153,8 +1168,6 @@ input[type="date"] {
   --linha: #2b2b2b;
   --texto: #f4f1ea;
   --texto-suave: #b3aea4;
-  --ouro: #c9a54c;
-  --ouro-claro: #e2c372;
   --titulo: "Playfair Display", Georgia, "Times New Roman", serif;
   --altura-topo: 72px;
 
@@ -1183,7 +1196,7 @@ html:has(.pagina-publica) {
 }
 
 .pagina-publica :focus-visible {
-  outline: 2px solid var(--ouro-claro);
+  outline: 2px solid var(--destaque-claro);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -1203,8 +1216,8 @@ html:has(.pagina-publica) {
   top: -100px;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: var(--ouro);
-  color: #111;
+  background: var(--destaque-botao);
+  color: var(--texto-sobre-destaque);
   font-weight: 700;
   border-radius: 6px;
 }
@@ -1232,23 +1245,23 @@ html:has(.pagina-publica) {
     transform 0.25s ease;
 }
 
-.pagina-publica .botao-ouro {
-  background-color: var(--ouro);
-  color: #111;
+.pagina-publica .botao-destaque {
+  background-color: var(--destaque-botao);
+  color: var(--texto-sobre-destaque);
 }
 
-.pagina-publica .botao-ouro:hover {
-  background-color: var(--ouro-claro);
+.pagina-publica .botao-destaque:hover {
+  background-color: var(--destaque-escuro);
   transform: translateY(-1px);
 }
 
 .pagina-publica .botao-contorno {
-  border: 1px solid var(--ouro);
-  color: var(--ouro-claro);
+  border: 1px solid var(--destaque);
+  color: var(--destaque-claro);
 }
 
 .pagina-publica .botao-contorno:hover {
-  background-color: rgba(201, 165, 76, 0.1);
+  background-color: rgba(var(--destaque-rgb), 0.1);
   transform: translateY(-1px);
 }
 
@@ -1315,7 +1328,7 @@ html:has(.pagina-publica) {
   right: 0;
   bottom: -6px;
   height: 1px;
-  background: var(--ouro);
+  background: var(--destaque);
   transform: scaleX(0);
   transition: transform 0.25s ease;
 }
@@ -1397,7 +1410,7 @@ html:has(.pagina-publica) {
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1rem;
-  color: var(--ouro);
+  color: var(--destaque);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -1408,7 +1421,7 @@ html:has(.pagina-publica) {
   content: "";
   width: 28px;
   height: 1px;
-  background: var(--ouro);
+  background: var(--destaque);
 }
 
 .secao {
@@ -1459,7 +1472,7 @@ html:has(.pagina-publica) {
 .hero h1 em {
   font-style: italic;
   font-weight: 600;
-  color: var(--ouro-claro);
+  color: var(--destaque-claro);
 }
 
 .hero-descricao {
@@ -1559,7 +1572,7 @@ html:has(.pagina-publica) {
 }
 
 .servico-preco {
-  color: var(--ouro-claro);
+  color: var(--destaque-claro);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -1624,24 +1637,24 @@ html:has(.pagina-publica) {
 .pagina-publica .preco-plano {
   font-family: var(--titulo);
   font-size: 1.55rem;
-  color: var(--ouro-claro);
+  color: var(--destaque-claro);
 }
 
 .pagina-publica .plano-destaque {
-  background: linear-gradient(180deg, rgba(201, 165, 76, 0.1), transparent 70%);
-  box-shadow: inset 0 2px 0 var(--ouro);
+  background: linear-gradient(180deg, rgba(var(--destaque-rgb), 0.1), transparent 70%);
+  box-shadow: inset 0 2px 0 var(--destaque);
 }
 
 .pagina-publica .botao-plano {
   min-height: 44px;
   border-radius: 999px;
-  border-color: var(--ouro);
-  color: var(--ouro-claro);
+  border-color: var(--destaque);
+  color: var(--destaque-claro);
 }
 
 .pagina-publica .botao-plano:hover {
-  background-color: var(--ouro);
-  color: #111;
+  background-color: var(--destaque-botao);
+  color: var(--texto-sobre-destaque);
   transform: none;
 }
 
@@ -1657,7 +1670,7 @@ html:has(.pagina-publica) {
   padding: clamp(1.5rem, 4vw, 2.75rem);
   background-color: var(--grafite);
   border: 1px solid var(--linha);
-  border-top: 2px solid var(--ouro);
+  border-top: 2px solid var(--destaque);
   border-radius: 18px;
   box-shadow: none;
 }
@@ -1692,18 +1705,18 @@ html:has(.pagina-publica) {
 
 .pagina-publica .campo input:focus,
 .pagina-publica .campo select:focus {
-  border-color: var(--ouro);
-  box-shadow: 0 0 0 3px rgba(201, 165, 76, 0.18);
+  border-color: var(--destaque);
+  box-shadow: 0 0 0 3px rgba(var(--destaque-rgb), 0.18);
 }
 
 .pagina-publica #form-agendamento button {
   min-height: 52px;
   border-radius: 999px;
-  background: var(--ouro);
+  background: var(--destaque-botao);
 }
 
 .pagina-publica #form-agendamento button:hover {
-  background: var(--ouro-claro);
+  background: var(--destaque-escuro);
   box-shadow: none;
   transform: translateY(-1px);
   filter: none;
@@ -1723,14 +1736,14 @@ html:has(.pagina-publica) {
   content: "";
   width: 28px;
   height: 1px;
-  background: var(--ouro);
+  background: var(--destaque);
 }
 
 .instagram-usuario {
   font-family: var(--titulo);
   font-style: italic;
   font-size: clamp(1.5rem, 5vw, 2.4rem);
-  color: var(--ouro-claro);
+  color: var(--destaque-claro);
   margin-bottom: 0.75rem;
   overflow-wrap: anywhere;
 }
@@ -1753,11 +1766,11 @@ html:has(.pagina-publica) {
   display: inline-block;
   margin-bottom: 1rem;
   padding-bottom: 0.4rem;
-  border-bottom: 2px solid var(--ouro);
+  border-bottom: 2px solid var(--destaque);
   font-family: var(--titulo);
   font-style: italic;
   font-size: clamp(1.4rem, 4vw, 1.9rem);
-  color: var(--ouro-claro);
+  color: var(--destaque-claro);
 }
 
 .local-endereco {
@@ -1824,8 +1837,8 @@ html:has(.pagina-publica) {
   height: 18px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: var(--ouro);
-  box-shadow: 0 0 0 8px rgba(201, 165, 76, 0.2);
+  background: var(--destaque);
+  box-shadow: 0 0 0 8px rgba(var(--destaque-rgb), 0.2);
 }
 
 /* ---------- Rodapé ---------- */
@@ -1885,7 +1898,7 @@ html:has(.pagina-publica) {
 }
 
 .rodape-links a:hover {
-  color: var(--ouro-claro);
+  color: var(--destaque-claro);
 }
 
 .rodape-links a[hidden] {
@@ -1911,9 +1924,9 @@ html:has(.pagina-publica) {
   place-items: center;
   width: 38px;
   height: 38px;
-  border: 1px solid rgba(201, 165, 76, 0.6);
+  border: 1px solid rgba(var(--destaque-rgb), 0.6);
   border-radius: 50%;
-  color: var(--ouro);
+  color: var(--destaque);
   font-family: var(--titulo);
   font-style: italic;
   font-weight: 700;
@@ -1940,7 +1953,7 @@ html:has(.pagina-publica) {
 
 .assinatura-traco {
   margin-right: 0.35rem;
-  color: rgba(201, 165, 76, 0.6);
+  color: rgba(var(--destaque-rgb), 0.6);
 }
 
 .assinatura-portfolio {
@@ -1951,12 +1964,12 @@ html:has(.pagina-publica) {
 }
 
 .assinatura-portfolio a {
-  color: var(--ouro);
+  color: var(--destaque);
 }
 
 .assinatura:hover .assinatura-monograma {
-  background-color: var(--ouro);
-  color: #111;
+  background-color: var(--destaque-botao);
+  color: var(--texto-sobre-destaque);
   transform: rotate(-8deg);
 }
 
@@ -1990,9 +2003,9 @@ html:has(.pagina-publica) {
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid var(--ouro);
+  border: 1px solid var(--destaque);
   border-radius: 50%;
-  color: var(--ouro-claro);
+  color: var(--destaque-claro);
   font-family: var(--titulo);
   font-weight: 700;
 }
@@ -2020,14 +2033,14 @@ html:has(.pagina-publica) {
   justify-content: center;
   min-height: 44px;
   border-radius: 999px;
-  background-color: var(--ouro);
-  color: #111;
+  background-color: var(--destaque-botao);
+  color: var(--texto-sobre-destaque);
   font-weight: 700;
   transition: background-color 0.2s ease;
 }
 
 .pagina-publica .botao-assinar:hover {
-  background-color: var(--ouro-claro);
+  background-color: var(--destaque-escuro);
 }
 
 /* "Já sou assinante": ação secundária, discreta. */
@@ -2044,8 +2057,8 @@ html:has(.pagina-publica) {
 
 .pagina-publica .plano .botao-plano:hover {
   background: transparent;
-  color: var(--ouro-claro);
-  text-decoration-color: var(--ouro);
+  color: var(--destaque-claro);
+  text-decoration-color: var(--destaque);
 }
 
 .pagina-publica .beneficio-plano {
@@ -2060,7 +2073,7 @@ html:has(.pagina-publica) {
 }
 
 .dica-campo a {
-  color: var(--ouro-claro);
+  color: var(--destaque-claro);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -2104,9 +2117,9 @@ html:has(.pagina-publica) {
   width: 64px;
   height: 64px;
   margin-bottom: 1.25rem;
-  border: 1px solid var(--ouro);
+  border: 1px solid var(--destaque);
   border-radius: 50%;
-  color: var(--ouro-claro);
+  color: var(--destaque-claro);
   font-size: 1.7rem;
 }
 
@@ -2180,7 +2193,7 @@ html:has(.pagina-publica) {
 }
 
 .botao-texto:hover {
-  color: var(--ouro-claro);
+  color: var(--destaque-claro);
 }
 
 @media (max-width: 900px) {
@@ -2414,12 +2427,12 @@ html:has(.pagina-publica) {
 }
 
 .abas-painel a[aria-current="page"] {
-  background-color: #d4af37;
-  color: #111317;
+  background-color: var(--destaque-botao);
+  color: var(--texto-sobre-destaque);
 }
 
 .abas-painel a:focus-visible {
-  outline: 3px solid #e4c15d;
+  outline: 3px solid var(--destaque-claro);
   outline-offset: 2px;
 }
 
@@ -2485,14 +2498,14 @@ html:has(.pagina-publica) {
 }
 
 .escolha-tipo label:has(input:checked) {
-  border-color: #d4af37;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), #0f1115);
+  border-color: var(--destaque);
+  background: linear-gradient(135deg, rgba(var(--destaque-rgb), 0.16), #0f1115);
 }
 
 .escolha-tipo input {
   width: 1.15rem;
   height: 1.15rem;
-  accent-color: #d4af37;
+  accent-color: var(--destaque);
 }
 
 .balcao-previa {
@@ -2538,8 +2551,8 @@ html:has(.pagina-publica) {
   padding: 0.95rem 1rem;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, #e4c15d, #b98a22);
-  color: #111317;
+  background: linear-gradient(135deg, var(--destaque-botao), var(--destaque-escuro));
+  color: var(--texto-sobre-destaque);
   font-size: 1.05rem;
   font-weight: 800;
   cursor: pointer;
@@ -2552,7 +2565,7 @@ html:has(.pagina-publica) {
 }
 
 .total-balcao {
-  color: #d4af37;
+  color: var(--destaque);
   font-weight: 700;
   font-size: 0.9rem;
 }
@@ -2579,8 +2592,8 @@ html:has(.pagina-publica) {
 }
 
 .atalhos-periodo button[aria-pressed="true"] {
-  border-color: #d4af37;
-  color: #d4af37;
+  border-color: var(--destaque);
+  color: var(--destaque);
 }
 
 .periodo-financeiro {
@@ -2634,7 +2647,7 @@ html:has(.pagina-publica) {
 }
 
 .cartao-financeiro.cartao-saldo {
-  border-top-color: #d4af37;
+  border-top-color: var(--destaque);
 }
 
 .cartao-saldo.saldo-negativo strong {
@@ -2673,6 +2686,63 @@ html:has(.pagina-publica) {
 
 .lista-financeiro strong {
   white-space: nowrap;
+}
+
+/* Linha que abre o histórico: o <details> ocupa a linha inteira e o
+   <summary> faz o papel da linha normal (nome à esquerda, valor à direita). */
+.lista-financeiro li.com-historico {
+  display: block;
+  padding: 0;
+}
+
+.lista-financeiro summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lista-financeiro summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Setinha que gira quando abre. */
+.lista-financeiro summary strong::after {
+  content: "▸";
+  display: inline-block;
+  margin-left: 0.6rem;
+  color: var(--destaque);
+  transition: transform 0.2s ease;
+}
+
+.lista-financeiro details[open] summary strong::after {
+  transform: rotate(90deg);
+}
+
+.lista-financeiro summary:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: -2px;
+}
+
+.historico-financeiro {
+  list-style: none;
+  margin: 0 1rem 0.8rem;
+  border-left: 2px solid rgba(var(--destaque-rgb), 0.5);
+}
+
+.historico-financeiro li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.5rem 0 0.5rem 0.8rem;
+  background: none;
+}
+
+.historico-financeiro li + li {
+  border-top: 1px solid #23262d;
 }
 
 .nota-financeiro {
@@ -2723,9 +2793,9 @@ html:has(.pagina-publica) {
   gap: 0.75rem 1rem;
   margin-bottom: 1.25rem;
   padding: 1rem;
-  border: 1px solid rgba(212, 175, 55, 0.5);
+  border: 1px solid rgba(var(--destaque-rgb), 0.5);
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), #16191f);
+  background: linear-gradient(135deg, rgba(var(--destaque-rgb), 0.12), #16191f);
 }
 
 .dica-instalar img {
@@ -2749,8 +2819,8 @@ html:has(.pagina-publica) {
   min-height: 44px;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(135deg, #e4c15d, #b98a22);
-  color: #111317;
+  background: linear-gradient(135deg, var(--destaque-botao), var(--destaque-escuro));
+  color: var(--texto-sobre-destaque);
   font-weight: 800;
   cursor: pointer;
 }
