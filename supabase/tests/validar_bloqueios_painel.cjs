@@ -80,6 +80,7 @@ function app(tipo = "admin") {
     console: {log() {},error() {}},
     carregarPlanosPainel: async () => { state.plans++; },
     carregarVencimentos: async () => {},
+    carregarAssinantes: async () => {},
     configurarAbas: () => { state.abas = (state.abas || 0) + 1; },
     iniciarFinanceiro: () => { state.financeiro = (state.financeiro || 0) + 1; },
     iniciarBalcao: async () => { state.balcao = (state.balcao || 0) + 1; },

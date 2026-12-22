@@ -25,6 +25,7 @@ A migração inicial reconstrói os objetos da aplicação e seus privilégios. 
 | `migrations/20261209000000_balcao_despesas_financeiro.sql` | Atendimento sem agendamento (balcão, avulso ou plano), tabela `despesas` e `resumo_financeiro`. Despesas e financeiro só para o dono (admin), sempre por funções. |
 | `migrations/20261219000000_historico_financeiro.sql` | Histórico do financeiro: `listar_lancamentos_financeiro` (só o dono) lista cada entrada e despesa do período com quem registrou; a conclusão de agendamentos passa a guardar quem concluiu. |
 | `migrations/20261219010000_pontos_do_plano.sql` | Pontos do plano: atendimento pelo plano vale os pontos cheios do plano (Barba 20, Cabelo 40, Cabelo e Sobrancelha 50, Cabelo e Barba 60, completo 70). Adicionais fora do plano são cobrados e não geram pontos. |
+| `migrations/20261219020000_assinantes_ativos.sql` | Assinantes ativos: `listar_assinantes_ativos` (equipe) lista quem tem plano valendo hoje, com plano, validade e telefone. |
 | `consultas/verificar_antes_de_aplicar.sql` | Conferência somente leitura antes das migrations de 05 a 07/12/2026. |
 | `consultas/inventario_permissoes.sql` | Inventário somente leitura das permissões de `anon` e `authenticated`. |
 | `consultas/configurar_telegram.sql` | Guia comentado do bot: token no Vault, cadastro dos chats, teste de envio e troca de destinos. |
@@ -166,6 +167,7 @@ Os testes seguintes aplicam todas as migrations em ordem e carregam as extensõe
 - `validar_avisos_telegram.cjs`: 27 verificações de quem recebe o aviso, texto da mensagem, agendamento recusado sem aviso, falha no envio sem bloquear o agendamento e permissões. O pg_net e o Vault são simulados; nenhuma mensagem real é enviada.
 - `validar_balcao_financeiro.cjs`: 49 verificações do atendimento na hora (avulso, plano, toque duplo, barbeiro só registra os seus, desfazer só no mesmo dia), despesas e resumo financeiro (só o dono, valores e permissões).
 - `validar_pontos_do_plano.cjs`: 13 verificações dos pontos do plano: os 5 planos, adicional fora do plano cobrado sem pontos, Nevou no plano completo (70 pontos e R$ 110), avulso e atendimento na hora.
+- `validar_assinantes_ativos.cjs`: 9 verificações dos assinantes ativos: só a equipe vê, entram os planos valendo hoje (inclusive o que vence hoje), ficam de fora vencidos, cancelados e clientes desativados.
 - `validar_historico_financeiro.cjs`: 22 verificações do histórico do financeiro: só o dono vê, cada tipo de lançamento com quem registrou, conclusão guardando quem concluiu e somas batendo com `resumo_financeiro`.
 
 Essa validação não cobre emissão de tokens pelo Supabase Auth, chamadas pela API HTTP ou concorrência entre conexões reais: o PGlite usa uma única conexão, e a corrida é simulada desligando o trigger. Os testes não se conectam ao projeto remoto.

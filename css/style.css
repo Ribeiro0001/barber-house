@@ -1106,15 +1106,18 @@ input[type="date"] {
 }
 
 /* Planos perto de vencer */
-#painel-vencimentos {
+#painel-vencimentos,
+#painel-assinantes {
   margin-top: 1.5rem;
 }
 
-#painel-vencimentos > p:not(.destaque) {
+#painel-vencimentos > p:not(.destaque),
+#painel-assinantes > p:not(.destaque) {
   color: #b5bac3;
 }
 
-#mensagem-vencimentos {
+#mensagem-vencimentos,
+#mensagem-assinantes {
   margin-top: 1rem;
 }
 

@@ -175,7 +175,6 @@ async function scenario(plan,service,extras,points,amount,category='plano'){
       const context={
         agendamentoEmConclusao:appointment,
         camposAdicionais:fields,
-        pontosAdicionais:{pezinho:10,barba:20,sobrancelha:10},
         pontosConclusao:{textContent:''},
       };
       vm.runInNewContext(calc+'\natualizarPontosConclusao();',context);
@@ -190,8 +189,10 @@ async function scenario(plan,service,extras,points,amount,category='plano'){
     const selected=value=>({value,checked:true,disabled:false});
     previewCase(base,[selected('sobrancelha')],40,'10,00');
     previewCase(base,[selected('barba'),selected('sobrancelha')],40,'30,00');
-    previewCase({...base,componentesCobertos:['corte','barba'],precosAdicionais:{barba:0,sobrancelha:10}},[selected('barba')],60,'0,00');
-    previewCase({...base,componentesCobertos:['corte','barba','sobrancelha'],precosAdicionais:{barba:0,sobrancelha:0}},[selected('barba'),selected('sobrancelha')],70,'0,00');
+    // Pelo plano, a prévia mostra os pontos cheios que vieram do banco; adicionais não somam.
+    previewCase({...base,pontos:60,componentesCobertos:['corte','barba'],precosAdicionais:{barba:0,sobrancelha:10}},[selected('barba')],60,'0,00');
+    previewCase({...base,pontos:70,componentesCobertos:['corte','barba','sobrancelha'],precosAdicionais:{barba:0,sobrancelha:0}},[selected('barba'),selected('sobrancelha')],70,'0,00');
+    previewCase({...base,pontos:70,preco:100,precosAdicionais:{pezinho:10,barba:0,sobrancelha:0}},[selected('pezinho'),selected('barba'),selected('sobrancelha')],70,'110,00');
     previewCase({...base,categoria:'avulso',preco:30},[selected('barba'),selected('sobrancelha')],0,'60,00');
     previewCase({...base,pontos:60},[{value:'barba',checked:true,disabled:true}],60,'0,00');
     previewCase({...base,precosAdicionais:{sobrancelha:null}},[selected('sobrancelha')],40,'não configurado');

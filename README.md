@@ -30,6 +30,7 @@ Os atendimentos e planos eram registrados em um caderno, enquanto os agendamento
 - Ativação e renovação de planos após o pagamento recebido, com mensagem pronta para o cliente pelo WhatsApp (validade, código e como agendar).
 - Geração de um novo código do plano quando o cliente esquecer.
 - Lista de **planos perto de vencer** (próximos 7 dias ou vencidos há até 7 dias), com lembrete pronto pelo WhatsApp.
+- Lista de **assinantes ativos** (quem tem plano valendo hoje), com validade e atalho para o WhatsApp.
 - Ranking de pontos e cadastro, listagem e desativação de bloqueios de horário.
 - **Atendimento na hora**: registra quem chegou sem agendamento (avulso ou de plano). O banco confere o plano pelo telefone e calcula valor e pontos; não ocupa horário na agenda.
 - **Despesas e financeiro** (só o dono): lançamento, edição e exclusão de despesas; resumo do período com entradas (serviços e planos), despesas, saldo e totais por barbeiro. Cada linha do resumo abre o histórico dos lançamentos, com data, cliente, barbeiro e quem registrou.
@@ -76,6 +77,7 @@ Os dados de negócio ficam no PostgreSQL. O projeto não possui um servidor Node
 | `js/agenda.js` | Sessão, perfil, filtros e ações do painel. |
 | `js/planos.js` | Ativação e renovação de planos, código do plano e mensagens de WhatsApp. |
 | `js/vencimentos.js` | Lista de planos perto de vencer e lembretes de WhatsApp. |
+| `js/assinantes.js` | Lista de assinantes ativos na aba Planos. |
 | `js/abas.js` | Troca de abas do painel. |
 | `js/balcao.js` | Atendimento na hora (sem agendamento). |
 | `js/financeiro.js` | Resumo financeiro e despesas (só o dono). |

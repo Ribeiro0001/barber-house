@@ -611,6 +611,7 @@ async function iniciarAgenda() {
     carregarPlanosPainel(),
     carregarBloqueios(),
     carregarVencimentos(),
+    carregarAssinantes(),
     iniciarBalcao(perfilUsuario),
   ]);
 
