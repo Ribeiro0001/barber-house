@@ -174,7 +174,9 @@ async function scenario(plan,service,extras,points,amount,category='plano'){
     function previewCase(appointment,fields,points,amount){
       const context={
         agendamentoEmConclusao:appointment,
-        camposAdicionais:fields,
+        // Na tela, cada caixinha guarda o preço em data-preco (sempre texto).
+        camposAdicionais:()=>fields.map(field=>({...field,
+          dataset:{preco:String(appointment.precosAdicionais[field.value])}})),
         pontosConclusao:{textContent:''},
       };
       vm.runInNewContext(calc+'\natualizarPontosConclusao();',context);

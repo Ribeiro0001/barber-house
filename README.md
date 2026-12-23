@@ -2,7 +2,7 @@
 
 Sistema web de agendamento e acompanhamento de atendimentos para uma barbearia real, a Barbearia Gb2corte (Cidade Praiana, Rio das Ostras — RJ).
 
-Site: https://ribeiro0001.github.io/barber-house/ Projeto em desenvolvimento, com frontend em HTML, CSS e JavaScript e backend gerenciado no Supabase.
+Site: https://gb2corte.pages.dev/ Projeto em desenvolvimento, com frontend em HTML, CSS e JavaScript e backend gerenciado no Supabase.
 
 ## Problema e proposta
 

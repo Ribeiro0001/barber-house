@@ -87,9 +87,11 @@ const mensagemConclusao = document.getElementById("mensagem-conclusao");
 const botaoVoltarConclusao = document.getElementById("cancelar-conclusao");
 const botaoConfirmarConclusao = document.getElementById("confirmar-conclusao");
 
-const camposAdicionais = formularioConclusao.querySelectorAll(
-  'input[name="adicionais"]',
-);
+const listaAdicionais = document.getElementById("lista-adicionais");
+
+function camposAdicionais() {
+  return listaAdicionais.querySelectorAll('input[name="adicionais"]');
+}
 
 let agendamentoEmConclusao = null;
 
@@ -105,9 +107,10 @@ function atualizarPontosConclusao() {
   let valorTotal = Number(agendamentoEmConclusao.preco);
   let precoConfigurado = Number.isFinite(valorTotal);
 
-  for (const campo of camposAdicionais) {
+  for (const campo of camposAdicionais()) {
     if (campo.checked && !campo.disabled) {
-      const preco = agendamentoEmConclusao.precosAdicionais[campo.value];
+      const preco = campo.dataset.preco;
+      
 
       if (
         preco === null ||
@@ -157,36 +160,29 @@ function abrirConclusao(agendamento) {
     avisoIdentidadePlano.hidden = agendamento.categoria !== "plano";
   }
 
-  const servicosIncluidos = agendamento.servico
-    .toLowerCase()
-    .split("+")
-    .map(function (parte) {
-      return parte.trim();
+    listaAdicionais.replaceChildren();
+
+  for (const item of agendamento.precosAdicionais) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    const preco = Number(item.preco).toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL",
     });
-
-  let temAdicionalDisponivel = false;
-
-  for (const campo of camposAdicionais) {
-    const jaIncluido = servicosIncluidos.includes(campo.value);
-
-    campo.checked = false;
-    campo.disabled = jaIncluido;
-    campo.closest("label").hidden = jaIncluido;
-
-    if (!jaIncluido) {
-      temAdicionalDisponivel = true;
-    }
+    input.type = "checkbox";
+    input.name = "adicionais";
+    input.value = item.codigo;
+    input.dataset.preco = item.preco;
+    label.append(input, " " + item.nome + " — " + preco);
+    listaAdicionais.appendChild(label);
   }
 
   formularioConclusao.querySelector("fieldset").hidden =
-    !temAdicionalDisponivel;
-
+    agendamento.precosAdicionais.length === 0;
   atualizarPontosConclusao();
   modalConclusao.showModal();
 }
-
 formularioConclusao.addEventListener("change", atualizarPontosConclusao);
-
 formularioConclusao.addEventListener("submit", async function (evento) {
   evento.preventDefault();
 
@@ -197,7 +193,7 @@ formularioConclusao.addEventListener("submit", async function (evento) {
   const agendamentoId = agendamentoEmConclusao.id;
   const adicionais = [];
 
-  for (const campo of camposAdicionais) {
+  for (const campo of camposAdicionais()) {
     if (campo.checked && !campo.disabled) {
       adicionais.push(campo.value);
     }
@@ -335,7 +331,7 @@ async function carregarAgendamentos() {
         ? item.componentes_cobertos
         : [],
       planoNome: item.plano_nome,
-      precosAdicionais: item.precos_adicionais || {},
+      precosAdicionais: item.precos_adicionais || [],
     };
   });
 

@@ -44,16 +44,13 @@ function app(tipo = "admin") {
     "bloqueio-data","bloqueio-dia-inteiro","bloqueio-inicio","bloqueio-fim","bloqueio-motivo",
     "mensagem-bloqueio","lista-bloqueios","salvar-bloqueio","atualizar-bloqueios","botao-sair",
     "modal-conclusao","form-conclusao","servico-base-conclusao","pontos-conclusao",
-    "mensagem-conclusao","cancelar-conclusao","confirmar-conclusao"];
+    "mensagem-conclusao","cancelar-conclusao","confirmar-conclusao","lista-adicionais"];
   const fields = Object.fromEntries(ids.map(id => [id, new Element("div", id)]));
   const horarios = [new Element(),new Element()];
-  const adicionais = ["pezinho","barba","sobrancelha"].map(value => {
-    const el = new Element("input"); el.value = value; return el;
-  });
   const controles = ["bloqueio-barbeiro","bloqueio-data","bloqueio-dia-inteiro",
     "bloqueio-inicio","bloqueio-fim","bloqueio-motivo"].map(id => fields[id]);
   const state = { calls: [], rows: [], valid: true, perfil: { nome:"Lucas",tipo,barbeiro_id:1,ativo:true }, plans:0 };
-  fields["form-conclusao"].querySelectorAll = () => adicionais;
+  fields["lista-adicionais"].querySelectorAll = () => [];
   fields["form-bloqueio"].querySelectorAll = selector =>
     selector === ".campo-horario-bloqueio" ? horarios : controles;
   fields["form-bloqueio"].reportValidity = () => state.valid;
